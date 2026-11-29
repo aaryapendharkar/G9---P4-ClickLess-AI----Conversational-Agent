@@ -133,3 +133,37 @@ The cited test report is copied into `final/` unchanged.
 Each run writes `report.md`, `headline.csv`, `paired.csv`, `breakdown.csv` (by author, category, route type),
 `errors.csv`, `findings.csv` and `metadata.csv` under `results/<timestamp>/`. `results/` is git-ignored; copy a
 report here when it is cited.
+
+## Reproduce the final run
+
+The reported TEST results (`final/20261128T100314Z`) come from commit `e810f93` and snapshot
+`snapshot:96dfbabb4837` (frozen v1). To reproduce them:
+
+**Prerequisites**
+- Windows, with Windows PowerShell 5.1 or PowerShell 7. `final_run.ps1` starts each config through
+  `cmd.exe`, so it does not run on macOS/Linux yet (#181).
+- Python with `pip install -e ".[dev,nlp,kg]"`. The SBERT model (`all-MiniLM-L6-v2` at the revision
+  pinned in `configs/retrieval.yaml`) downloads on first use.
+- The frozen snapshot in `data/snapshot/`, downloaded, checked and extracted as in
+  `data/snapshot/README.md` (#211).
+- Ollama with `qwen3:8b`, digest `500a1f067a9f…` (`docs/VOYAGER_LOCAL.md`).
+
+**Run** from a fresh clone, so no earlier run is in `results/`. The runner needs the branch to be
+called `main` and the tree to be clean, so point a local `main` at `e810f93`. Do this only in the fresh
+clone, never in your working checkout:
+
+```powershell
+git clone https://github.com/aaryapendharkar/G9---P4-ClickLess-AI----Conversational-Agent.git clickless-repro
+cd clickless-repro
+git checkout -B main e810f93
+pip install -e ".[dev,nlp,kg]"
+# snapshot: data/snapshot/README.md
+$env:CLICKLESS_DATA_SOURCE = "snapshot"
+$env:VOYAGER_BASE_URL = "http://localhost:11434/v1"
+powershell -ExecutionPolicy Bypass -File scripts\final_run.ps1 -Split test -Final
+```
+
+The preflight must print commit `e810f93…` and snapshot `snapshot:96dfbabb4837`. Compare the new
+`results/<timestamp>/` with `final/20261128T100314Z/`. Latency will differ by machine; parses can
+differ slightly if Ollama or the GPU differ. This is for checking the published results only: the
+team does not rerun TEST (see "The test split runs once" above).
