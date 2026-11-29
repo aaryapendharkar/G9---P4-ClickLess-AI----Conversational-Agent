@@ -1,19 +1,61 @@
 # data/snapshot/ (not in git, except this README and MANIFEST.json)
 
 ## Use a snapshot someone already built
-1. Download `snapshot-v1.zip` from the **frozen `snapshot-v1`** GitHub release (use it for all
-   results; `snapshot-v1-draft` is superseded) and unzip it **into this folder**, so
-   `data/snapshot/MANIFEST.json` and `data/snapshot/stations.json` exist. The committed
-   `MANIFEST.json` is the frozen one, so after unzipping `git status` shows no change.
-2. Run `make snapshot-verify`. It must print `verify_manifest() -> [] (intact)`. Anything else
-   lists the files to download again; the app also refuses to load a mismatching snapshot.
+Use the **frozen `snapshot-v1`** release for all results (`snapshot-v1-draft` is superseded). The
+zip holds the files at its top level, so it is extracted **into this folder**. Run the commands
+from the repository root. GNU Make is not needed (`make snapshot-verify` is an optional alias for
+step 3).
+
+**1. Download** (or download `snapshot-v1.zip` from the release page in a browser):
+
+```powershell
+# Windows PowerShell
+Invoke-WebRequest https://github.com/aaryapendharkar/G9---P4-ClickLess-AI----Conversational-Agent/releases/download/snapshot-v1/snapshot-v1.zip -OutFile snapshot-v1.zip
+(Get-FileHash snapshot-v1.zip -Algorithm SHA256).Hash   # 45D705F111BE3EA284BF0DA95AA3E227CC2790A37B1FFD7502BCD446959EB871
+```
+
+```bash
+# macOS / Linux
+curl -fL -o snapshot-v1.zip https://github.com/aaryapendharkar/G9---P4-ClickLess-AI----Conversational-Agent/releases/download/snapshot-v1/snapshot-v1.zip
+shasum -a 256 snapshot-v1.zip   # 45d705f111be3ea284bf0da95aa3e227cc2790a37b1ffd7502bcd446959eb871 (Linux: sha256sum)
+```
+
+**2. Extract into `data/snapshot/`.** The zip contains `MANIFEST.json`, which is also committed, so
+the extraction must overwrite it (`-Force`, `-o`); the bytes are identical.
+
+```powershell
+Expand-Archive snapshot-v1.zip -DestinationPath data\snapshot -Force
+```
+
+```bash
+unzip -o snapshot-v1.zip -d data/snapshot
+```
+
+`data/snapshot/MANIFEST.json`, `stations.json` and `routes/` must now exist directly in the folder
+(not in a `snapshot-v1/` subfolder). Delete `snapshot-v1.zip` afterwards, or move it out of the
+repository, so the working tree stays clean.
+
+**3. Verify** (both shells):
+
+```
+python -m clickless.data.snapshot_report --verify-only
+git status --short
+```
+
+The first must print `verify_manifest() -> [] (intact)`; anything else lists the files to download
+again, and the app also refuses to load a mismatching snapshot. `git status --short` must print
+nothing: the extracted data files are git-ignored and `MANIFEST.json` matches the committed one.
+`.gitattributes` keeps that file's bytes (and so the snapshot id `snapshot:96dfbabb4837`) the
+same on Windows checkouts.
 
 ## Build it (Aarya; needs internet)
 1. Get a free API key at https://developer.nlr.gov/signup/ and put `NREL_API_KEY=...` in `.env`
    at the repo root (`.env` is git-ignored; never commit the key).
-2. Trial run on a small area first: `make snapshot-build ARGS="--states AZ"`.
-3. Full US: `make snapshot-build`. AFDC is one request; OSM is fetched in batches of 100 stations
-   (default: available public DC-fast stations) with pauses, so the full run takes a while.
+2. Trial run on a small area first: `python -m clickless.data.build_snapshot --states AZ`
+   (`make snapshot-build ARGS="--states AZ"`).
+3. Full US: `python -m clickless.data.build_snapshot` (`make snapshot-build`). AFDC is one
+   request; OSM is fetched in batches of 100 stations (default: available public DC-fast
+   stations) with pauses, so the full run takes a while.
    Every download is cached under `data/raw/` and `data/cache/`: if it stops, run it again and
    it resumes. `--refresh-afdc` forces a new AFDC download.
 4. The build loads the result back through `DataStore`, runs the validator and only writes
@@ -29,9 +71,10 @@
 Each config has `data.source: fixtures | snapshot` (`configs/config_{a,b,c}.yaml`; all three
 default to `fixtures`). Two ways to switch:
 
-- for one run, without editing any file:
-  `CLICKLESS_DATA_SOURCE=snapshot python -m clickless plan --config A "..."` (also works for
-  `make eval-dev` and the harness);
+- for one run, without editing any file, set `CLICKLESS_DATA_SOURCE=snapshot` in the shell:
+  PowerShell `$env:CLICKLESS_DATA_SOURCE = "snapshot"`, Bash `export CLICKLESS_DATA_SOURCE=snapshot`,
+  Command Prompt `set CLICKLESS_DATA_SOURCE=snapshot`. Then run `python -m clickless plan --config A "..."`.
+  It applies to everything run from that shell, including the harness and `python -m evaluation.report`;
 - for good, once the team agrees: set `data.source: snapshot` in the config files.
 
 Before loading, `DataStore.from_config` checks that `MANIFEST.json` exists and that every file
@@ -39,9 +82,9 @@ still matches its hash; a missing, changed or partly copied snapshot is refused 
 of files to fix. Tests always use the synthetic fixtures.
 
 ## Publish a draft snapshot for the team (issue #36)
-1. Build: `make snapshot-build` (whole US) or `make snapshot-build ARGS="--states AZ"` (trial
+1. Build: `python -m clickless.data.build_snapshot` (whole US) or add `--states AZ` (trial
    region). Do **not** use `--freeze` for a draft.
-2. Report + zip: `make snapshot-report ARGS="--pack results/snapshot-v1-draft.zip --out results/snapshot-report.md"`
+2. Report + zip: `python -m clickless.data.snapshot_report --pack results/snapshot-v1-draft.zip --out results/snapshot-report.md`
    (`results/` is git-ignored, so the zip can never be committed by accident).
    It re-checks the manifest, re-runs the validator and refuses to pack if anything blocks.
 3. On GitHub: **Releases → Draft a new release**, tag `snapshot-v1-draft`, tick **Set as a
@@ -49,7 +92,7 @@ of files to fix. Tests always use the synthetic fixtures.
 4. Paste `results/snapshot-report.md` into issue #36 with the release link. It contains every item the
    issue asks for: retrieval windows, counts, warnings, `verify_manifest()` result, coverage of
    the benchmark requests and the `frozen` flag.
-5. Do not commit the snapshot files (git-ignored). Teammates use the release + `make snapshot-verify`.
+5. Do not commit the snapshot files (git-ignored). Teammates use the release + the verify step above.
 
 ## Routes / OSRM (routes/ starts empty)
 `routing.mode: cache` (the default in configs A/B/C) only reads pre-made fixture routes, so it
@@ -77,14 +120,14 @@ OSRM answers are cached in `data/cache/osrm/` (git-ignored) by the cache-first r
 
 ## Add amenities to a stations-only snapshot (issue #36)
 If OpenStreetMap is unreachable from your network, publish stations first
-(`make snapshot-build ARGS="--osm-scope none"`, then a release such as `snapshot-v1-draft-stations`)
+(`python -m clickless.data.build_snapshot --osm-scope none`, then a release such as `snapshot-v1-draft-stations`)
 and add the amenities separately:
 
 - **On GitHub's servers (no laptop needed):** Actions tab → **snapshot amenities** → **Run workflow**.
   It downloads the stations-only release, adds the amenities from Geofabrik's US extracts (see below)
   and publishes the result as the `snapshot-v1-draft` pre-release.
 - **Locally (Overpass, small areas only):** unzip the stations-only release into `data/snapshot/`, then
-  `python -m clickless.data.add_amenities --dir data/snapshot`, then `make snapshot-report ARGS="--pack ..."`.
+  `python -m clickless.data.add_amenities --dir data/snapshot`, then `python -m clickless.data.snapshot_report --pack ...`.
 
 Stations, vehicles and places are not changed; only `amenities.json` and `MANIFEST.json` are.
 
