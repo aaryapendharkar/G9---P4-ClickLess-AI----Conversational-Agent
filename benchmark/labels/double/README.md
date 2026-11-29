@@ -34,3 +34,12 @@ Annotate from `text` alone. **Do not open the original item (`requests/raw/`, `r
 `requests/test/`) or its gold before your PR is submitted**, and don't discuss these items with
 their author or cross-checker until then. If you saw an item's gold earlier (e.g. while
 reviewing), say so in that line's `notes`.
+
+## Prior exposure and κ
+Fixed before κ is computed (#175): an item the second annotator was exposed to before annotating
+it (saw its gold, labels or review discussion, as disclosed in `notes`) is **excluded from the
+primary κ**. κ with those items included is reported alongside as a sensitivity check.
+
+| item | annotator | exposure |
+|---|---|---|
+| deepti-024 | manas | saw part of the item while reviewing #167 (Nov 25), disclosed in `notes` |
