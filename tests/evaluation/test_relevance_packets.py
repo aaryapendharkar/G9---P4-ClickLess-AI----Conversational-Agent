@@ -19,6 +19,15 @@ STOP_KEYS = {"station_name", "connector", "port_power_kw", "charge_min_est", "de
 TOTAL_KEYS = {"drive_min", "charge_min", "detour_min", "n_stops", "arrival_soc_pct"}
 
 
+GRADES = {0, 1, 2, 3}
+
+
+def _ungraded(rows):
+    """The packet as built: every plan without the rater's `grade` and `note`."""
+    return [{**r, "plans": [{k: v for k, v in p.items() if k not in ("grade", "note")} for p in r["plans"]]}
+            for r in rows]
+
+
 def _rows(path):
     lines = path.read_text(encoding="utf-8").splitlines()
     return lines[0], [json.loads(ln) for ln in lines[1:] if ln.strip()]
@@ -38,6 +47,7 @@ def test_round_robin_follows_fixed_category_order_and_fills_short_categories():
 
 
 def test_packets_match_the_selection_and_hide_config_rank_cost_and_gold():
+    """Holds for ungraded packets and for packets a rater has filled in (#210)."""
     sel_path = REL / "selection.json"
     if not sel_path.exists():
         pytest.skip("relevance packets not built yet")
@@ -49,7 +59,7 @@ def test_packets_match_the_selection_and_hide_config_rank_cost_and_gold():
     packets = {r: _rows(REL / "packets" / f"{r}.jsonl") for r in build.RATERS}
     assert set(p.stem for p in (REL / "packets").glob("*.jsonl")) == set(build.RATERS)
     (_, first), (_, second) = packets.values()
-    assert first == second  # both raters judge the same pool in the same order
+    assert _ungraded(first) == _ungraded(second)  # same pool, same order; only grades/notes differ
 
     for rater, (header, rows) in packets.items():
         assert header.startswith(f"// Relevance packet for {rater} ")
@@ -61,7 +71,9 @@ def test_packets_match_the_selection_and_hide_config_rank_cost_and_gold():
             assert [p["plan_id"] for p in row["plans"]] == [f"P{n}" for n in range(1, len(row["plans"]) + 1)]
             assert len(row["plans"]) >= 2 and len(row["plans"]) == sel["plans_per_item"][row["id"]]
             for plan in row["plans"]:
-                assert set(plan) == PLAN_KEYS and plan["grade"] is None and plan["note"] == ""
+                assert set(plan) == PLAN_KEYS and isinstance(plan["note"], str)
+                grade = plan["grade"]  # empty until graded, then an integer 0-3 (not a bool or float)
+                assert grade is None or (type(grade) is int and grade in GRADES), (row["id"], plan["plan_id"], grade)
                 assert set(plan["totals"]) == TOTAL_KEYS
                 for stop in plan["stops"]:
                     assert set(stop) == STOP_KEYS
