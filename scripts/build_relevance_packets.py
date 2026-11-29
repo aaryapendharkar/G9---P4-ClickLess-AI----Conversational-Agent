@@ -30,7 +30,18 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from evaluation.metrics.planning import plan_key  # noqa: E402
-from evaluation.schema import load_items  # noqa: E402
+from evaluation.schema import BenchmarkItem  # noqa: E402
+
+TEST_FILE = REPO / "benchmark" / "requests" / "test" / "test.jsonl"
+
+
+def load_test_items() -> dict[str, BenchmarkItem]:
+    """The frozen TEST items, read as UTF-8 whatever the platform's default encoding, so the
+    packet `text` is byte-for-byte the frozen benchmark text (as the run saw it)."""
+    lines = TEST_FILE.read_text(encoding="utf-8").splitlines()
+    items = [BenchmarkItem.model_validate(json.loads(ln)) for ln in lines
+             if ln.strip() and not ln.lstrip().startswith("//")]
+    return {i.id: i for i in items}
 
 SEED = 573
 N_ITEMS = 30
@@ -115,7 +126,7 @@ def main() -> None:
     args = ap.parse_args()
     run_dir = args.run_dir.resolve()
 
-    items = {i.id: i for i in load_items(REPO / "benchmark" / "requests" / "test")}
+    items = load_test_items()
     ranked, meta = load_run(run_dir)
     assert set().union(*(set(r) for r in ranked.values())) <= set(items)
 

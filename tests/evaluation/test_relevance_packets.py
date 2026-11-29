@@ -6,7 +6,6 @@ import json
 import pytest
 
 from clickless.config import repo_path
-from evaluation.schema import load_items
 
 REL = repo_path("benchmark/labels/relevance")
 _spec = importlib.util.spec_from_file_location("build_relevance_packets",
@@ -43,7 +42,7 @@ def test_packets_match_the_selection_and_hide_config_rank_cost_and_gold():
     if not sel_path.exists():
         pytest.skip("relevance packets not built yet")
     sel = json.loads(sel_path.read_text(encoding="utf-8"))
-    test_items = {i.id: i for i in load_items(repo_path("benchmark/requests/test"))}
+    test_items = build.load_test_items()
     assert sel["seed"] == 573 and sel["n_selected"] == len(sel["selected_ids"]) == min(30, sel["n_eligible"])
     assert sel["shortfall"] == 30 - sel["n_selected"]
 
