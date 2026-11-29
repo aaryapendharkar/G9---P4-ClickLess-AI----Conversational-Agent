@@ -2,6 +2,134 @@
   "exposed_excluded": {
     "deepti-024": "manas saw part of the item while reviewing #167"
   },
+  "key_map": {
+    "arrival_soc_pct": "arrival_soc_pct_min",
+    "min_arrival_soc_pct": "arrival_soc_pct_min",
+    "min_charger_power_kw": "min_power_kw",
+    "connector_type": "connectors_override",
+    "required_connector": "connectors_override",
+    "optimize_for": "tradeoff_profile"
+  },
+  "tolerances": {
+    "start_soc_pct": 2.0,
+    "arrival_soc_pct_min": 2.0
+  },
+  "non_schema_keys": {
+    "total": 16,
+    "items": 13,
+    "by_annotator": {
+      "aarya": 0,
+      "deepti": 5,
+      "hriday": 1,
+      "manas": 10
+    },
+    "by_key": {
+      "arrival_soc_pct": 5,
+      "min_arrival_soc_pct": 3,
+      "min_charger_power_kw": 1,
+      "connector_type": 3,
+      "required_connector": 1,
+      "optimize_for": 3
+    },
+    "occurrences": [
+      {
+        "annotator": "deepti",
+        "id": "aarya-001",
+        "key": "arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "deepti",
+        "id": "aarya-006",
+        "key": "arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "deepti",
+        "id": "aarya-012",
+        "key": "arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "deepti",
+        "id": "aarya-028",
+        "key": "arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "deepti",
+        "id": "manas-001",
+        "key": "arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "hriday",
+        "id": "ian-013",
+        "key": "required_connector",
+        "mapped_to": "connectors_override"
+      },
+      {
+        "annotator": "manas",
+        "id": "deepti-014",
+        "key": "min_arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "manas",
+        "id": "deepti-018",
+        "key": "min_charger_power_kw",
+        "mapped_to": "min_power_kw"
+      },
+      {
+        "annotator": "manas",
+        "id": "deepti-024",
+        "key": "optimize_for",
+        "mapped_to": "tradeoff_profile"
+      },
+      {
+        "annotator": "manas",
+        "id": "deepti-029",
+        "key": "optimize_for",
+        "mapped_to": "tradeoff_profile"
+      },
+      {
+        "annotator": "manas",
+        "id": "hriday-003",
+        "key": "connector_type",
+        "mapped_to": "connectors_override"
+      },
+      {
+        "annotator": "manas",
+        "id": "hriday-017",
+        "key": "connector_type",
+        "mapped_to": "connectors_override"
+      },
+      {
+        "annotator": "manas",
+        "id": "hriday-017",
+        "key": "min_arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "manas",
+        "id": "hriday-025",
+        "key": "min_arrival_soc_pct",
+        "mapped_to": "arrival_soc_pct_min"
+      },
+      {
+        "annotator": "manas",
+        "id": "hriday-025",
+        "key": "connector_type",
+        "mapped_to": "connectors_override"
+      },
+      {
+        "annotator": "manas",
+        "id": "hriday-025",
+        "key": "optimize_for",
+        "mapped_to": "tradeoff_profile"
+      }
+    ]
+  },
   "items_per_annotator": {
     "aarya": 11,
     "deepti": 8,
@@ -55,7 +183,22 @@
       "kappa.clarification_required": 0.8040201005025124,
       "exact.clarification_required": 0.9487179487179487,
       "kappa.category": 0.5488069414316703,
-      "exact.category": 0.5897435897435898
+      "exact.category": 0.5897435897435898,
+      "gold_request": {
+        "n": 39,
+        "amenities.exact": 0.8974358974358975,
+        "arrival_soc_pct_min.exact": 1.0,
+        "arrival_soc_pct_min.tolerance": 1.0,
+        "connectors_override.exact": 0.9230769230769231,
+        "destination.exact": 0.8974358974358975,
+        "max_detour_min.exact": 1.0,
+        "min_power_kw.exact": 1.0,
+        "origin.exact": 0.8974358974358975,
+        "start_soc_pct.exact": 1.0,
+        "start_soc_pct.tolerance": 1.0,
+        "tradeoff_profile.exact": 0.9487179487179487,
+        "vehicle_id.exact": 0.8974358974358975
+      }
     },
     "sensitivity: all items": {
       "n": 40,
@@ -104,7 +247,22 @@
       "kappa.clarification_required": 0.8048780487804876,
       "exact.clarification_required": 0.95,
       "kappa.category": 0.5342465753424657,
-      "exact.category": 0.575
+      "exact.category": 0.575,
+      "gold_request": {
+        "n": 40,
+        "amenities.exact": 0.875,
+        "arrival_soc_pct_min.exact": 1.0,
+        "arrival_soc_pct_min.tolerance": 1.0,
+        "connectors_override.exact": 0.925,
+        "destination.exact": 0.9,
+        "max_detour_min.exact": 1.0,
+        "min_power_kw.exact": 1.0,
+        "origin.exact": 0.9,
+        "start_soc_pct.exact": 1.0,
+        "start_soc_pct.tolerance": 1.0,
+        "tradeoff_profile.exact": 0.925,
+        "vehicle_id.exact": 0.875
+      }
     },
     "sensitivity: primary without Aarya's items": {
       "n": 28,
@@ -141,7 +299,22 @@
       "kappa.clarification_required": 0.7113402061855671,
       "exact.clarification_required": 0.9285714285714286,
       "kappa.category": 0.49444444444444446,
-      "exact.category": 0.5357142857142857
+      "exact.category": 0.5357142857142857,
+      "gold_request": {
+        "n": 28,
+        "amenities.exact": 0.8571428571428571,
+        "arrival_soc_pct_min.exact": 1.0,
+        "arrival_soc_pct_min.tolerance": 1.0,
+        "connectors_override.exact": 0.8928571428571429,
+        "destination.exact": 0.8928571428571429,
+        "max_detour_min.exact": 1.0,
+        "min_power_kw.exact": 1.0,
+        "origin.exact": 0.8571428571428571,
+        "start_soc_pct.exact": 1.0,
+        "start_soc_pct.tolerance": 1.0,
+        "tradeoff_profile.exact": 0.9285714285714286,
+        "vehicle_id.exact": 0.8571428571428571
+      }
     }
   }
 }
