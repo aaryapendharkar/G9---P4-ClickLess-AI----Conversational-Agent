@@ -2,9 +2,13 @@
 
 Pairs each second annotation (benchmark/labels/double/<annotator>.jsonl) with the frozen item's
 original labels (benchmark/requests/dev + test) and reports Cohen's kappa and exact agreement for
-the categorical decisions (src/evaluation/agreement.py). gold_request field agreement is not
-reported here yet: some second annotations use non-schema key names (e.g. `arrival_soc_pct` for
-`arrival_soc_pct_min`), which would count as disagreements.
+the categorical decisions, and per-field gold_request agreement (src/evaluation/agreement.py).
+
+Some second annotations use non-schema gold_request key names. Before field agreement they are
+renamed with the fixed KEY_MAP below (key names only; a scalar given for the list field
+`connectors_override` is wrapped in a list). Values are never rewritten, so e.g. "CCS" vs "CCS1"
+or "fastest_trip" vs "fastest" still count as disagreements. The raw count of non-schema keys is
+reported alongside.
 
     python scripts/double_annotation_agreement.py      # writes evaluations/final/double_annotation_agreement.{json,md}
 
@@ -23,7 +27,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from evaluation.agreement import cohen_kappa  # noqa: E402
+from clickless.contracts import TripRequest  # noqa: E402
+from evaluation.agreement import cohen_kappa, field_agreement  # noqa: E402
 
 DOUBLE = REPO / "benchmark" / "labels" / "double"
 SPLITS = [REPO / "benchmark" / "requests" / s / f"{s}.jsonl" for s in ("dev", "test")]
@@ -31,6 +36,33 @@ OUT = REPO / "evaluations" / "final"
 # Prior-exposure table in benchmark/labels/double/README.md (#209).
 EXPOSED = {"deepti-024": "manas saw part of the item while reviewing #167"}
 KAPPA_FIELDS = ("clarification_required", "category")
+SCHEMA_KEYS = set(TripRequest.model_fields) - {"request_id", "raw_text"}
+# Non-schema gold_request key -> schema key. Fixed list; every non-schema key found must be here.
+KEY_MAP = {
+    "arrival_soc_pct": "arrival_soc_pct_min",
+    "min_arrival_soc_pct": "arrival_soc_pct_min",
+    "min_charger_power_kw": "min_power_kw",
+    "connector_type": "connectors_override",
+    "required_connector": "connectors_override",
+    "optimize_for": "tradeoff_profile",
+}
+LIST_KEYS = {"connectors_override", "amenities"}
+TOLERANCES = {"start_soc_pct": 2.0, "arrival_soc_pct_min": 2.0}
+
+
+def map_keys(gold: dict) -> tuple[dict, list[str]]:
+    """gold_request with KEY_MAP applied, and the non-schema keys it had."""
+    raw = [k for k in gold if k not in SCHEMA_KEYS]
+    unknown = [k for k in raw if k not in KEY_MAP]
+    if unknown:
+        raise ValueError(f"non-schema keys without a mapping: {unknown}")
+    mapped = {}
+    for k, v in gold.items():
+        k = KEY_MAP.get(k, k)
+        if k in mapped:
+            raise ValueError(f"two keys map to {k}")
+        mapped[k] = [v] if k in LIST_KEYS and isinstance(v, str) else v
+    return mapped, raw
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -59,6 +91,8 @@ def agreement(pairs: list[tuple[str, dict, dict]]) -> dict:
         b = [s[f] for _, _, s in pairs]
         out[f"kappa.{f}"] = cohen_kappa(a, b)
         out[f"exact.{f}"] = sum(x == y for x, y in zip(a, b, strict=True)) / len(a)
+    out["gold_request"] = field_agreement([o["gold_request"] for _, o, _ in pairs],
+                                          [map_keys(s["gold_request"])[0] for _, _, s in pairs], TOLERANCES)
     return out
 
 
@@ -73,10 +107,21 @@ def main() -> None:
     }
     results = {name: agreement(v) for name, v in variants.items()}
     per_annotator = {a: sum(p[0] == a for p in pairs) for a in sorted({p[0] for p in pairs})}
+    raw_keys = [(a, s["id"], k) for a, o, s in pairs for k in map_keys(s["gold_request"])[1]]
+    for _, o, _ in pairs:  # the original labels must already use schema names
+        assert not map_keys(o["gold_request"])[1], o["id"]
+    unmapped = {
+        "total": len(raw_keys),
+        "items": len({i for _, i, _ in raw_keys}),
+        "by_annotator": {a: sum(r[0] == a for r in raw_keys) for a in per_annotator},
+        "by_key": {k: sum(r[2] == k for r in raw_keys) for k in KEY_MAP},
+        "occurrences": [{"annotator": a, "id": i, "key": k, "mapped_to": KEY_MAP[k]} for a, i, k in raw_keys],
+    }
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "double_annotation_agreement.json").write_text(json.dumps(
-        {"exposed_excluded": EXPOSED, "items_per_annotator": per_annotator,
+        {"exposed_excluded": EXPOSED, "key_map": KEY_MAP, "tolerances": TOLERANCES,
+         "non_schema_keys": unmapped, "items_per_annotator": per_annotator,
          "results": results}, indent=2, default=str) + "\n", encoding="utf-8")
 
     names = list(results)
@@ -85,8 +130,8 @@ def main() -> None:
         "",
         "Second annotations (`benchmark/labels/double/`) against the frozen items' original labels.",
         "Built by `scripts/double_annotation_agreement.py`: Cohen's κ and exact agreement for the",
-        "categorical decisions. `gold_request` field agreement is not reported yet (some second",
-        "annotations use non-schema key names, which would count as disagreements).",
+        "categorical decisions, and per-field `gold_request` agreement (exact, and ±2 points for the",
+        "two battery fields), compared after the extraction metrics' normalization.",
         "",
         "- **Primary** excludes items the second annotator saw before annotating "
         "(rule fixed before κ was computed, `benchmark/labels/double/README.md`, #209): "
@@ -103,6 +148,24 @@ def main() -> None:
     for f in KAPPA_FIELDS:
         lines.append(f"| κ `{f}` | " + " | ".join(_fmt(results[n][f"kappa.{f}"]) for n in names) + " |")
         lines.append(f"| exact `{f}` | " + " | ".join(_fmt(results[n][f"exact.{f}"]) for n in names) + " |")
+    fields = sorted({k for n in names for k in results[n]["gold_request"] if k != "n"})
+    for k in fields:
+        lines.append(f"| `gold_request.{k}` | "
+                     + " | ".join(_fmt(results[n]["gold_request"].get(k, float("nan"))) for n in names) + " |")
+    lines += [
+        "",
+        "## Non-schema `gold_request` keys",
+        "",
+        f"Raw, before mapping: **{unmapped['total']}** non-schema keys in {unmapped['items']} of the 40 second "
+        "annotations (" + ", ".join(f"{a} {n}" for a, n in unmapped["by_annotator"].items()) + "). The original "
+        "labels have none. Field agreement above renames them with this fixed mapping (key names only; a single "
+        "connector string is wrapped in a list). Values are not rewritten, so `\"CCS\"` vs `CCS1`, `\"CHAdeMO\"` "
+        "vs `CHADEMO` and `fastest_trip` vs `fastest` still count as disagreements.",
+        "",
+        "| non-schema key | schema key | occurrences |",
+        "|---|---|---:|",
+    ]
+    lines += [f"| `{k}` | `{v}` | {unmapped['by_key'][k]} |" for k, v in KEY_MAP.items()]
     (OUT / "double_annotation_agreement.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(OUT / "double_annotation_agreement.md")
 
