@@ -7,7 +7,7 @@
     "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)"
   ],
   "selection_script": "scripts/build_relevance_packets.py",
-  "selection_script_commit": "9fd07f61623229922b497ffcf98927378227ba4f",
+  "selection_script_commit": "84c2dba07bc4cf935872bebe42e5e90fcff708d4",
   "n_test_items": 100,
   "n_excluded_rater_author": 44,
   "n_excluded_pool_below_2": 35,
