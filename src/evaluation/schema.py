@@ -52,7 +52,7 @@ def load_items(path: str | Path) -> list[BenchmarkItem]:
     files = sorted(p for p in path.glob("*.jsonl") if not p.name.startswith("fixture_")) if path.is_dir() else [path]
     items = []
     for f in files:
-        for line_no, line in enumerate(f.read_text().splitlines(), 1):
+        for line_no, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if line.strip() and not line.lstrip().startswith("//"):
                 try:
                     items.append(BenchmarkItem.model_validate(json.loads(line)))
