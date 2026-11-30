@@ -1,4 +1,4 @@
-# ADR 0021: Vehicle AC charging acceptance limits
+# ADR 0022: Vehicle AC charging acceptance limits
 
 - Status: proposed
 - Date: 2026-11-29
@@ -40,8 +40,6 @@ The curated vehicle table will add:
 
 A non-null `max_ac_kw` requires field-level provenance using the same rules as the existing `max_dc_kw` field.
 
-For a vehicle with an unknown AC limit, the implementation will use a documented deterministic fallback policy approved with this ADR. The duration must remain labelled as an estimate, and the unknown limit must not be presented as a sourced vehicle fact.
-
 Because this adds an optional shared-contract field, implementation requires:
 
 - two contract approvals;
@@ -50,6 +48,29 @@ Because this adds an optional shared-contract field, implementation requires:
 - fixture and curated-data updates;
 - planner and independent-oracle parity;
 - regression tests for L1, L2, known limits and unknown limits.
+
+`max_ac_kw` is the onboard charger’s maximum AC input power rating. It is
+measured before applying the charging model’s `ac_efficiency`, so losses are
+not counted twice.
+
+When `max_ac_kw` is known:
+
+`accepted_power_kw = min(station_or_fallback_power_kw, vehicle.max_ac_kw)`
+
+When `max_ac_kw` is unknown, the implementation preserves the current
+deterministic estimate: it uses the station’s reported power, or the existing
+charger-level fallback when station power is unknown, and then applies
+`ac_efficiency`. A selected L1/L2 stop must produce a driver-visible note that
+the vehicle AC acceptance limit is unknown and the duration estimate may be
+optimistic. The system must not present the fallback as a sourced vehicle
+rating.
+
+Frozen snapshot-v1 remains unchanged. Because its `vehicles.json` records do
+not contain `max_ac_kw`, those records load with `max_ac_kw=None` and follow
+the unknown-limit policy. Fixtures and the curated CSV may carry sourced
+values for implementation and testing. Using the new curated values in a
+snapshot-backed evaluation requires a separately governed snapshot-v2; this
+ADR does not modify snapshot-v1 or the published final results.
 
 ## Alternatives considered
 
