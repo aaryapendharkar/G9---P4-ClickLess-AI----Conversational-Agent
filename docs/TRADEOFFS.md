@@ -71,7 +71,10 @@ starting points: **tune on DEV only, then freeze before the test run** (record i
 The proposal says we do not model vehicle-specific charging curves. We keep that honesty but
 still need a duration to trade against amenities and detours:
 
-* peak power = min(port power, vehicle max DC power); AC (L2/L1) ports × 0.9 AC efficiency;
+* DC peak power = `min(port power, vehicle max DC power)`;
+* AC (L2/L1) usable power = `min(port or fallback power, vehicle max AC input power) × 0.9`
+  when the sourced vehicle limit is known (ADR 0022). If it is unknown, the estimate preserves
+  the existing port-or-fallback power and shows a warning that the duration may be optimistic;
 * constant power up to 80 % SoC, then 40 % of peak above it (DC); + 3 min session overhead;
 * unknown station power (the source did not report it, ADR 0010): the estimate uses a
   configurable fallback per charger level, `charging_model.unknown_power_kw` in

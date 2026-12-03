@@ -106,12 +106,25 @@ def meets_min_power(port: ChargingPort, min_power_kw: float | None) -> bool:
     return port.power_kw is not None and port.power_kw >= min_power_kw
 
 
-def peak_kw(port_kw: float, level: ChargerLevel, vehicle: Vehicle, charging_model: Mapping[str, Any]) -> float:
-    """min(port power, vehicle max DC); AC (L2/L1) sessions x ac_efficiency (TRADEOFFS section 3)."""
-    peak = port_kw if vehicle.max_dc_kw is None else min(port_kw, vehicle.max_dc_kw)
-    if level != ChargerLevel.DC_FAST:
-        peak *= float(charging_model["ac_efficiency"])
-    return peak
+def peak_kw(
+    port_kw: float,
+    level: ChargerLevel,
+    vehicle: Vehicle,
+    charging_model: Mapping[str, Any],
+) -> float:
+    """Return usable charging power after the applicable vehicle limit.
+
+    DC fast charging uses the battery's existing DC acceptance limit. L1/L2
+    charging uses the onboard charger's AC input limit before AC efficiency.
+    A missing limit preserves the documented port-or-fallback estimate.
+    """
+
+    if level == ChargerLevel.DC_FAST:
+        accepted_power_kw = min(port_kw, vehicle.max_dc_kw or port_kw)
+        return accepted_power_kw
+
+    accepted_power_kw = min(port_kw, vehicle.max_ac_kw or port_kw)
+    return accepted_power_kw * float(charging_model["ac_efficiency"])
 
 
 def charge_minutes(

@@ -87,6 +87,9 @@ class Vehicle(BaseModel):
     native_connectors: list[Connector]
     adapters: list[Connector] = Field(default_factory=list)  # documented adapters only
     max_dc_kw: float | None = None
+    # Maximum AC input power accepted by the vehicle's onboard charger.
+    # None means that no sourced vehicle-specific limit is available.
+    max_ac_kw: float | None = None
     aliases: list[str] = Field(default_factory=list)  # lowercase phrases users might type
     field_provenance: dict[str, Provenance] = Field(default_factory=dict)
 

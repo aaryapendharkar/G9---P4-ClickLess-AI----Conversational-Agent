@@ -1,4 +1,47 @@
+import copy
+
+from clickless.contracts import ChargerLevel, ChargingPort, Connector
 from clickless.explain.grounded import GroundedLLMExplainer
+from clickless.explain.templates import (
+    UNKNOWN_AC_LIMIT_WARNING,
+    TemplateExplainer,
+)
+
+
+def _result_with_l2_stop(pipe_a, store, demo_text, max_ac_kw):
+    """Return an isolated store/result pair whose displayed stop is L2."""
+
+    result = pipe_a.run(demo_text, request_id="unknown-ac-limit")
+    original_alternative = result.alternatives[0]
+    original_stop = original_alternative.itinerary.stops[0]
+    l2_stop = original_stop.model_copy(
+        update={
+            "connector": Connector.J1772,
+            "port_power_kw": 11.0,
+        }
+    )
+    l2_itinerary = original_alternative.itinerary.model_copy(
+        update={"stops": [l2_stop]}
+    )
+    l2_alternative = original_alternative.model_copy(
+        update={"itinerary": l2_itinerary}
+    )
+    l2_result = result.model_copy(update={"alternatives": [l2_alternative]})
+
+    isolated_store = copy.deepcopy(store)
+    isolated_store.stations[l2_stop.station_id].ports = [
+        ChargingPort(
+            connector=Connector.J1772,
+            level=ChargerLevel.L2,
+            power_kw=11.0,
+        )
+    ]
+    vehicle_id = l2_result.request.vehicle_id
+    isolated_store.vehicles[vehicle_id] = isolated_store.vehicle(vehicle_id).model_copy(
+        update={"max_ac_kw": max_ac_kw}
+    )
+
+    return isolated_store, l2_result
 
 
 def test_template_explanation_names_skipped_stations_and_follow_up(pipe_a, demo_text):
@@ -18,6 +61,55 @@ def test_grounded_explanation_claims_only_reference_verified_request(pipe_a, sto
     assert claims
     assert all(claim.supported_by for claim in claims)
     assert all(claim.supported_by[0].startswith("verified:explain-2:") for claim in claims)
+
+
+def test_template_warns_when_l2_vehicle_ac_limit_is_unknown(pipe_a, store, demo_text):
+    isolated_store, result = _result_with_l2_stop(
+        pipe_a,
+        store,
+        demo_text,
+        max_ac_kw=None,
+    )
+
+    explanation, _ = TemplateExplainer(isolated_store).explain(result)
+
+    assert UNKNOWN_AC_LIMIT_WARNING in explanation
+
+
+def test_template_omits_warning_when_l2_vehicle_ac_limit_is_known(pipe_a, store, demo_text):
+    isolated_store, result = _result_with_l2_stop(
+        pipe_a,
+        store,
+        demo_text,
+        max_ac_kw=11.0,
+    )
+
+    explanation, _ = TemplateExplainer(isolated_store).explain(result)
+
+    assert UNKNOWN_AC_LIMIT_WARNING not in explanation
+
+
+def test_template_omits_ac_warning_for_dc_stop(pipe_a, demo_text):
+    result = pipe_a.run(demo_text, request_id="dc-has-no-ac-warning")
+
+    assert UNKNOWN_AC_LIMIT_WARNING not in result.explanation
+
+
+def test_grounded_ac_warning_has_verified_stop_support(pipe_a, store, demo_text):
+    isolated_store, result = _result_with_l2_stop(
+        pipe_a,
+        store,
+        demo_text,
+        max_ac_kw=None,
+    )
+
+    explanation, claims = GroundedLLMExplainer(isolated_store, {}).explain(result)
+    warning_claim = next(
+        claim for claim in claims if claim.text == UNKNOWN_AC_LIMIT_WARNING
+    )
+
+    assert UNKNOWN_AC_LIMIT_WARNING in explanation
+    assert warning_claim.supported_by == ["verified:unknown-ac-limit:stop:0"]
 
 
 def test_clarification_options_are_visible_in_template_output(pipe_a, demo_text):

@@ -35,8 +35,11 @@ itinerary break any hard constraint.
 - **Energy.** `E_req = distance × efficiency × (1 + penalty)`, expressed as % of usable capacity.
   Every arrival at a station must be ≥ `reserve_soc_pct`. The destination arrival must be ≥ `max(reserve, arrival_soc_pct_min, or default_arrival_soc_pct when unstated)`.
   Departure is ≤ `charge_target_max_soc_pct`. A start SoC below the reserve is infeasible.
-- **Charging time (estimate).** peak = `min(port power, vehicle max DC)`; AC ports × `ac_efficiency`. Constant power up to
-  `taper_start_soc_pct`, then `taper_power_fraction × peak` (DC only). Plus `session_overhead_min` per stop.
+- **Charging time (estimate).** DC peak = `min(port power, vehicle max DC)`. AC peak =
+  `min(port or fallback power, vehicle max AC input power) × ac_efficiency` when the sourced AC
+  limit is known; an unknown limit preserves the port-or-fallback estimate (ADR 0022). Power is
+  constant up to `taper_start_soc_pct`, then `taper_power_fraction × peak` (DC only), plus
+  `session_overhead_min` per stop.
 - **Power.** Unknown power uses `charging_model.unknown_power_kw[level]` (overridable for the sensitivity runs) and never
   satisfies `min_power_kw`. A port with power ≤ 0 is unusable.
 - **Compatibility (ADR 0012).** A native connector works at any level. A documented adapter works at DC fast only.

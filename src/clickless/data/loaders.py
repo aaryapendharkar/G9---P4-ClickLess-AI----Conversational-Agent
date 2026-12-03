@@ -82,7 +82,16 @@ class DataStore:
             prov = r.get("field_provenance") or {}
             if not prov and "default_provenance" in ve_meta:
                 default = Provenance.model_validate(ve_meta["default_provenance"])
-                prov = {k: default for k in ("usable_kwh", "efficiency_kwh_per_km", "max_dc_kw")}
+                prov = {
+                    field: default
+                    for field in (
+                        "usable_kwh",
+                        "efficiency_kwh_per_km",
+                        "max_dc_kw",
+                        "max_ac_kw",
+                    )
+                    if r.get(field) is not None
+                }
             vehicles.append(Vehicle.model_validate({**r, "field_provenance": prov}))
         amenities = [Amenity.model_validate(_with_default_provenance(r, am_meta)) for r in am]
         places = {k.lower(): (v[0], v[1]) for k, v in pl.items()}

@@ -43,6 +43,9 @@ COLUMNS: tuple[str, ...] = (
     "max_dc_kw",
     "max_dc_source_url",
     "max_dc_source_type",
+    "max_ac_kw",
+    "max_ac_source_url",
+    "max_ac_source_type",
     "accessed_on",
     "aliases",
 )
@@ -55,6 +58,7 @@ NUMERIC_RANGES: dict[str, tuple[float, float]] = {
     "usable_kwh": (10.0, 250.0),
     "efficiency_kwh_per_km": (0.08, 0.60),
     "max_dc_kw": (20.0, 1000.0),
+    "max_ac_kw": (1.0, 25.0),
 }
 MODEL_YEAR_RANGE = (2010, 2035)
 
@@ -63,6 +67,7 @@ PROVENANCE_COLUMNS: dict[str, tuple[str, str]] = {
     "usable_kwh": ("usable_kwh_source_url", "usable_kwh_source_type"),
     "efficiency_kwh_per_km": ("efficiency_source_url", "efficiency_source_type"),
     "max_dc_kw": ("max_dc_source_url", "max_dc_source_type"),
+    "max_ac_kw": ("max_ac_source_url", "max_ac_source_type"),
     "adapters": ("adapter_source_url", "adapter_source_type"),
 }
 
@@ -168,6 +173,7 @@ def _parse_row(row: dict[str, str], where: str) -> Vehicle:
         "usable_kwh": True,
         "efficiency_kwh_per_km": True,
         "max_dc_kw": numbers["max_dc_kw"] is not None,
+        "max_ac_kw": numbers["max_ac_kw"] is not None,
         "adapters": bool(adapters),
     }
     field_provenance: dict[str, Provenance] = {}
@@ -190,6 +196,7 @@ def _parse_row(row: dict[str, str], where: str) -> Vehicle:
         native_connectors=native,
         adapters=adapters,
         max_dc_kw=numbers["max_dc_kw"],
+        max_ac_kw=numbers["max_ac_kw"],
         aliases=aliases,
         field_provenance=field_provenance,
     )

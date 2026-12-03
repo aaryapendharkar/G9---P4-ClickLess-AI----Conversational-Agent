@@ -50,13 +50,30 @@ def test_provenance_sources_v03_still_valid_and_third_party_added():
         Provenance(source="WIKIPEDIA", retrieved_at=now, status=DataStatus.STATIC)
 
 
-# ---- contracts v0.6 (ADR 0016): visible LLM fallback metadata ----
+# ---- contracts v0.7 (ADR 0022): optional vehicle AC acceptance limit ----
 
 
-def test_contracts_version_is_0_6():
+def test_contracts_version_is_0_7():
     from clickless.contracts import CONTRACTS_VERSION
 
-    assert CONTRACTS_VERSION == "0.6.0"
+    assert CONTRACTS_VERSION == "0.7.0"
+
+
+def test_vehicle_ac_limit_is_optional_and_backward_compatible(store):
+    """Older vehicle records load without inventing an AC acceptance limit."""
+
+    vehicle = store.vehicle("fixture-comet-awd-2026")
+
+    assert vehicle.max_ac_kw is None
+
+
+def test_vehicle_can_carry_a_known_ac_acceptance_limit(store):
+    """A sourced limit can be represented for later charging calculations."""
+
+    vehicle = store.vehicle("fixture-comet-awd-2026")
+    vehicle_with_ac_limit = vehicle.model_copy(update={"max_ac_kw": 11.0})
+
+    assert vehicle_with_ac_limit.max_ac_kw == 11.0
 
 
 def test_plan_result_evidence_is_optional_and_round_trips():
