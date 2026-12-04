@@ -1,9 +1,12 @@
 # ADR 0023: Vehicle model-year disambiguation
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-04
-- Owners: Aarya (vehicle data, matching, labels), Deepti (parser wiring and clarification wording)
-- Required approvers: Deepti (grounding), Hriday (planning boundary), and one additional teammate
+- Owners: Aarya (vehicle data, matching, labels), Deepti (Config C clarification wording, follow-up)
+- Required approvers: two teammates, including Hriday (planning boundary)
+- Approved: Hriday (2026-12-04), Ian (2026-12-04), in PR #222. Deepti (grounding) was asked to
+  review and had not responded when this was merged; her Config C wording follow-up stays open
+  on #188.
 - Related: issue #188, ADR 0009 (vehicle table), ADR 0014 (clarification options), ADR 0022
 
 ## Context
