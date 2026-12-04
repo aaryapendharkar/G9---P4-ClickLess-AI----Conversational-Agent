@@ -2,7 +2,8 @@
 
 v0 model (documented in docs/TRADEOFFS.md):
   peak  = min(port power, vehicle max DC power)        for DC fast ports
-        = port power * ac_efficiency                    for AC ports
+        = min(port power, vehicle max AC power) * ac_efficiency
+                                                           for AC ports
   below taper_start SoC: charge at peak; above it: at taper_power_fraction * peak (DC only)
   minutes = 60 * (kWh_below / peak + kWh_above / tapered_peak) + session_overhead_min
 
@@ -12,9 +13,6 @@ rejects it. Every displayed duration is labelled as an estimate.
 
 Charge-time uncertainty is evaluated by scaling estimates in sensitivity analysis rather than
 presenting the simple model as a vehicle-specific charging curve.
-
-TODO(Hriday+Aarya): add vehicle AC acceptance limits if the shared Vehicle contract gains a
-sourced maximum-AC-power field.
 """
 
 from __future__ import annotations
@@ -61,7 +59,11 @@ def estimate_charge_min(
         peak = min(power, vehicle.max_dc_kw or power)
         tapered = peak * model_cfg["taper_power_fraction"]
     else:
-        peak = power * model_cfg["ac_efficiency"]
+        # An AC station may offer more power than the vehicle's onboard
+        # charger can accept. Apply the vehicle limit before efficiency,
+        # because max_ac_kw is defined as the charger's AC input rating.
+        accepted_power_kw = min(power, vehicle.max_ac_kw or power)
+        peak = accepted_power_kw * model_cfg["ac_efficiency"]
         tapered = peak  # AC charging is roughly flat
     taper_start = model_cfg["taper_start_soc_pct"]
     kwh_below = (

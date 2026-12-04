@@ -34,7 +34,12 @@ US_BOUNDING_BOXES: tuple[tuple[str, float, float, float, float], ...] = (
 )
 
 # Vehicle fields taken from curated sources; each needs its own provenance entry when present.
-CURATED_VEHICLE_FIELDS: tuple[str, ...] = ("usable_kwh", "efficiency_kwh_per_km", "max_dc_kw")
+CURATED_VEHICLE_FIELDS: tuple[str, ...] = (
+    "usable_kwh",
+    "efficiency_kwh_per_km",
+    "max_dc_kw",
+    "max_ac_kw",
+)
 
 CHECKS: tuple[str, ...] = (
     "coordinates",

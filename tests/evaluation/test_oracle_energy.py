@@ -55,6 +55,56 @@ def test_peak_without_vehicle_max_dc_uses_port_power():
     v = vehicle(max_dc=None)
     assert peak_kw(150, ChargerLevel.DC_FAST, v, CM) == 150
 
+def test_l2_peak_respects_known_vehicle_ac_limit():
+    """The oracle independently caps AC input before applying efficiency."""
+
+    vehicle_with_ac_limit = T.model_copy(update={"max_ac_kw": 11.0})
+
+    assert peak_kw(
+        19.2,
+        ChargerLevel.L2,
+        vehicle_with_ac_limit,
+        CM,
+    ) == pytest.approx(11.0 * CM["ac_efficiency"])
+
+
+def test_l1_peak_below_vehicle_ac_limit_is_unchanged():
+    """A low-power AC port remains limited by the port, not the vehicle."""
+
+    vehicle_with_ac_limit = T.model_copy(update={"max_ac_kw": 11.0})
+
+    assert peak_kw(
+        1.4,
+        ChargerLevel.L1,
+        vehicle_with_ac_limit,
+        CM,
+    ) == pytest.approx(1.4 * CM["ac_efficiency"])
+
+
+def test_unknown_vehicle_ac_limit_preserves_port_power():
+    """Snapshot-v1 vehicles retain the established deterministic estimate."""
+
+    assert T.max_ac_kw is None
+
+    assert peak_kw(
+        19.2,
+        ChargerLevel.L2,
+        T,
+        CM,
+    ) == pytest.approx(19.2 * CM["ac_efficiency"])
+
+
+def test_vehicle_ac_limit_does_not_affect_dc_peak():
+    """DC charging continues to use max_dc_kw, never max_ac_kw."""
+
+    vehicle_with_low_ac_limit = T.model_copy(update={"max_ac_kw": 1.0})
+
+    assert peak_kw(
+        100.0,
+        ChargerLevel.DC_FAST,
+        vehicle_with_low_ac_limit,
+        CM,
+    ) == pytest.approx(80.0)
 
 @pytest.mark.parametrize("override,expected_kw", [(None, 50.0), ({"dc_fast": 25.0}, 25.0), ({"dc_fast": 100.0}, 100.0)])
 def test_unknown_power_fallback_and_override(override, expected_kw):

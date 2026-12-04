@@ -68,18 +68,18 @@ subclass/subproperty axioms, and the stored graph holds no `prov:` triples (ADR 
 5. All randomness seeded; LLM temperature 0; prompts versioned; data frozen by hash; embedding
    models pinned by commit.
 
-## Implementation status (Nov 26)
+## Implementation status (Dec 2)
 
 | Component | Status |
 |---|---|
-| contracts, configs, fixtures, DataStore, geo utils | done (contracts v0.5) |
+| contracts, configs, fixtures, DataStore, geo utils | done (contracts v0.7) |
 | rules parser, multi-turn clarifier, priority phrases | implemented; Config A rejects incomplete requests while Config C keeps request-scoped clarification state (ADR 0014) |
 | corridor retrieval | implemented: route-distributed, usable candidates with bounded per-stretch selection (ADR 0018) |
 | TF-IDF matcher (A) | implemented: deterministic cosine similarity over shared amenity documents; fits the datastore vocabulary lazily once, reuses sparse document/query vectors, and returns 0 outside the requested category (ADR 0013, issue #156) |
 | SBERT matcher (B, C) | Sentence-BERT cosine on the shared amenity documents (`retrieval/documents.py`); model pinned by commit in `configs/retrieval.yaml`, CPU, embeddings cached in `data/cache/sbert/`; other categories score 0 (category gate, ADR 0013) |
 | cached router + detour | implemented: frozen route-cache lookup with measured route geometry; deterministic geometry remains the documented fallback where allowed |
 | runtime OSRM routing | strict client, local cache, waypoint routing, verifier measurement, and temporary-failure fallback with user-visible estimate warnings implemented |
-| energy model, charging-time estimate | v0 implemented |
+| energy model, charging-time estimate | vehicle-aware DC and AC acceptance limits implemented; unknown AC limits preserve the deterministic estimate with a driver-visible warning (ADR 0022) |
 | filters | v1: native connectors at any level + documented adapters at DC fast ports; a stated connector override only narrows (ADR 0012) |
 | planner | v4 forward label-setting search with Pareto pruning, separate +15% consumption robustness, and comfort meal-stop top-ups to the pre-taper threshold |
 | verifier | v3 independently replays SoC and validates station, connector, power, continuity, route-distance and detour claims; generated boundary tests cover tolerances and charge limits |
@@ -89,7 +89,7 @@ subclass/subproperty axioms, and the stored graph holds no `prov:` triples (ADR 
 | Maps URL + approval gate | segmentation done (3 waypoints per URL, ADR 0010) |
 | harness | implemented: frozen split execution, independent planning oracle, request-understanding, grounding, ontology and trade-off metrics; final reports are still in progress |
 | minimum-cost relaxation | integrated: penalty-ordered requests reuse the normal retrieve, filter, plan, verify, rank, and select path; changes require driver consent |
-| curated vehicle loader | done: 15 vehicles, strict validation, per-field provenance (ADR 0009) |
+| curated vehicle loader | done: 15 vehicles, strict validation, per-field provenance, and optional sourced AC acceptance fields (ADR 0009, ADR 0022) |
 | AFDC stations, OSM amenities, benchmark geocodes, snapshot build + manifest | done (ADR 0010, 0011); real snapshot built locally with `make snapshot-build` |
 | KG build + enrichment (C) | ontology v0.4: final namespace and PROV-O alignment (ADR 0019). Runtime rdflib graphs contain only the current route's corridor candidates and amenities; full graphs remain available for offline competency queries. The pipeline copies facts for displayed normal or relaxed alternatives into `PlanResult.evidence` (ADR 0015, issue #115) |
 | LLM parser, grounded explainer, evaluation splits/reporting | implemented; final Config A/B/C runs and report synthesis are still in progress |

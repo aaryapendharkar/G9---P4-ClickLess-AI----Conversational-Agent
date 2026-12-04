@@ -7,10 +7,51 @@ its linked datastore records. The template does not recompute planning decisions
 from __future__ import annotations
 
 from ..common.errors import NO_CACHED_ROUTE_NOTE
-from ..contracts import Amenity, AmenityCategory, Claim, PlanResult, TripRequest
+from ..contracts import (
+    Amenity,
+    AmenityCategory,
+    ChargerLevel,
+    ChargingStop,
+    Claim,
+    PlanResult,
+    TripRequest,
+)
 from ..data import DataStore
 from ..data.provenance import status_label
 from .tradeoff_presenter import render_alternative, render_cost_breakdown
+
+UNKNOWN_AC_LIMIT_WARNING = (
+    "Vehicle AC acceptance limit is unknown; this L1/L2 charging-time "
+    "estimate may be optimistic."
+)
+
+
+def uses_unknown_vehicle_ac_limit(
+    store: DataStore,
+    result: PlanResult,
+    stop: ChargingStop,
+) -> bool:
+    """Whether a displayed stop used AC charging without a vehicle AC limit."""
+
+    request = result.request
+    if request is None or not request.vehicle_id:
+        return False
+
+    vehicle = store.vehicle(request.vehicle_id)
+    if vehicle.max_ac_kw is not None:
+        return False
+
+    station = store.station(stop.station_id)
+
+    # ChargingStop keeps the selected connector and reported power but does not
+    # duplicate the station port's charging level. Match those public fields
+    # back to the authoritative station record to distinguish AC from DC.
+    return any(
+        port.level in {ChargerLevel.L1, ChargerLevel.L2}
+        and port.connector == stop.connector
+        and port.power_kw == stop.port_power_kw
+        for port in station.ports
+    )
 
 
 class TemplateExplainer:
@@ -90,6 +131,8 @@ class TemplateExplainer:
                 f"Stop at {s.station_name} ({s.connector.value}, {power}): charge "
                 f"{s.arrive_soc_pct:.0f}% -> {s.depart_soc_pct:.0f}% in about {s.charge_min_est:.0f} min (estimate)."
             )
+            if uses_unknown_vehicle_ac_limit(self.store, result, s):
+                lines.append("  " + UNKNOWN_AC_LIMIT_WARNING)
             if self.provenance_labels:
                 lines.append("  Source: " + status_label(self.store.station(s.station_id).provenance))
             nearby = requested_amenity_labels(s.amenity_ids, self.amenities_by_id, req)

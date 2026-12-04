@@ -66,6 +66,8 @@ def test_values_connectors_and_adapters(vehicles, vid):
     usable, dc, native, adapters = EXPECTED[vid]
     assert v.usable_kwh == usable
     assert v.max_dc_kw == dc
+    # AC limits remain unknown until a value and its source are curated together.
+    assert v.max_ac_kw is None
     assert v.native_connectors == native
     assert v.adapters == adapters
     assert 0.08 <= v.efficiency_kwh_per_km <= 0.60
@@ -81,6 +83,7 @@ def test_field_level_provenance(vehicles, csv_rows, vid):
         ("usable_kwh", "usable_kwh_source_url", "usable_kwh_source_type"),
         ("efficiency_kwh_per_km", "efficiency_source_url", "efficiency_source_type"),
         ("max_dc_kw", "max_dc_source_url", "max_dc_source_type"),
+        ("max_ac_kw", "max_ac_source_url", "max_ac_source_type"),
         ("adapters", "adapter_source_url", "adapter_source_type"),
     ]:
         if field not in expected_fields:
@@ -234,6 +237,39 @@ def test_adapter_source_without_adapters_is_rejected(tmp_path):
     leaf = next(r for r in rows if r[0] == "nissan-leaf-sv-plus-2024")
     leaf[header.index("adapter_source_url")] = "https://example.com"
     with pytest.raises(CuratedVehicleError, match="source given but adapters is empty"):
+        load_curated_vehicles(_write(tmp_path, header, rows))
+
+
+def test_known_ac_limit_requires_matching_provenance(tmp_path):
+    """A vehicle-specific AC limit cannot be loaded as an unsourced fact."""
+
+    header, rows = _with("max_ac_kw", "11.0")
+
+    with pytest.raises(CuratedVehicleError, match="https source URL"):
+        load_curated_vehicles(_write(tmp_path, header, rows))
+
+
+def test_ac_provenance_without_a_limit_is_rejected(tmp_path):
+    """A source must not imply that an unknown AC limit is known."""
+
+    header, rows = _with(
+        "max_ac_source_url",
+        "https://example.com/onboard-charger",
+    )
+
+    with pytest.raises(
+        CuratedVehicleError,
+        match="source given but max_ac_kw is empty",
+    ):
+        load_curated_vehicles(_write(tmp_path, header, rows))
+
+
+def test_ac_limit_rejects_watts_entered_as_kilowatts(tmp_path):
+    """The plausibility range catches a common W-versus-kW unit error."""
+
+    header, rows = _with("max_ac_kw", "11000")
+
+    with pytest.raises(CuratedVehicleError, match="outside plausible range"):
         load_curated_vehicles(_write(tmp_path, header, rows))
 
 

@@ -12,7 +12,12 @@ import re
 
 from ..contracts import Claim, Evidence, PlanResult
 from ..data import DataStore
-from .templates import TemplateExplainer, requested_amenity_labels
+from .templates import (
+    UNKNOWN_AC_LIMIT_WARNING,
+    TemplateExplainer,
+    requested_amenity_labels,
+    uses_unknown_vehicle_ac_limit,
+)
 from .tradeoff_presenter import render_alternative, render_cost_breakdown
 
 _PORT_FIELD = re.compile(r"ports\[(\d+)\]\.(connector|power_kw)")
@@ -117,6 +122,17 @@ class GroundedLLMExplainer:
                 f"{stop.charge_min_est:.0f} min (estimate)."
             )
             claims.append(Claim(text=claim_text, supported_by=support_ids))
+            if uses_unknown_vehicle_ac_limit(
+                self.store,
+                result,
+                stop,
+            ):
+                claims.append(
+                    Claim(
+                        text=UNKNOWN_AC_LIMIT_WARNING,
+                        supported_by=[verified_stop_id],
+                    )
+                )
 
             labelled = requested_amenity_labels(
                 stop.amenity_ids, self.template_explainer.amenities_by_id, result.request

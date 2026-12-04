@@ -1,9 +1,10 @@
 # ADR 0022: Vehicle AC charging acceptance limits
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-11-29
 - Owners: Hriday (charging-time behavior), Aarya (vehicle data and provenance)
 - Required approvers: Aarya, Ian, and one additional teammate for the shared-contract change
+- Approved: Deepti (2026-11-29), Ian (2026-12-01), Aarya (2026-12-02), in PR #217
 - Related: issue #189, ADR 0009, `configs/energy.yaml`
 
 ## Context
