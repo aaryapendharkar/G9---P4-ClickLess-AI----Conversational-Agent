@@ -234,7 +234,13 @@ class LLMParser:
             tradeoff_profile=detect_profile(text),
             weight_overrides=detect_weight_overrides(text),
         )
-        matching_vehicles = self.store.find_vehicles(vehicle_text) if isinstance(vehicle_text, str) else []
+        # The whole request is searched for a model year too: the extraction may drop "2022" from
+        # "2022 Ioniq 5", and a stated non-curated year must never resolve (ADR 0023).
+        matching_vehicles = (
+            self.store.find_vehicles(vehicle_text, year_text=f"{vehicle_text} . {text}")
+            if isinstance(vehicle_text, str)
+            else []
+        )
 
         ambiguous: dict[str, list[str]] = {}
         if len(matching_vehicles) == 1:
