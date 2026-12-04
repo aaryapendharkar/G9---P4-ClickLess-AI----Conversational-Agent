@@ -38,6 +38,10 @@ The curated vehicle table will add:
 - `max_ac_kw`
 - `max_ac_source_url`
 - `max_ac_source_type`
+- `max_ac_accessed_on` (added with the values in #220): the date the AC source was
+  accessed, used as that field's `retrieved_at`. It is required when `max_ac_kw`
+  is given and must be empty otherwise. The row's `accessed_on` still dates the
+  other fields, so neither date is wrong.
 
 A non-null `max_ac_kw` requires field-level provenance using the same rules as the existing `max_dc_kw` field.
 

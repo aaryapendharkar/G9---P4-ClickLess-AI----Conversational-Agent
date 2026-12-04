@@ -128,7 +128,8 @@ def test_field_level_provenance(vehicles, csv_rows, vid):
         assert prov.source == row[type_col]
         assert prov.source_url == row[url_col]
         assert prov.status.value == "static"
-        assert prov.retrieved_at.date() == date.fromisoformat(row["accessed_on"])
+        date_col = "max_ac_accessed_on" if field == "max_ac_kw" else "accessed_on"
+        assert prov.retrieved_at.date() == date.fromisoformat(row[date_col])
     # Efficiency is always the EPA rating (proposal §II).
     assert v.field_provenance["efficiency_kwh_per_km"].source == "FUELECONOMY"
 
@@ -295,11 +296,38 @@ def test_ac_provenance_without_a_limit_is_rejected(tmp_path):
         "https://example.com/onboard-charger",
     )
     rows[0][header.index("max_ac_kw")] = ""
+    rows[0][header.index("max_ac_accessed_on")] = ""
 
     with pytest.raises(
         CuratedVehicleError,
         match="source given but max_ac_kw is empty",
     ):
+        load_curated_vehicles(_write(tmp_path, header, rows))
+
+
+def test_ac_limit_uses_its_own_access_date(vehicles, csv_rows):
+    """max_ac_kw was curated later than the rest of the row: its provenance carries its own date."""
+    v, row = vehicles["tesla-model-3-rwd-2024"], csv_rows["tesla-model-3-rwd-2024"]
+    assert row["max_ac_accessed_on"] != row["accessed_on"]
+    assert v.field_provenance["max_ac_kw"].retrieved_at.date() == date.fromisoformat(row["max_ac_accessed_on"])
+    assert v.field_provenance["max_dc_kw"].retrieved_at.date() == date.fromisoformat(row["accessed_on"])
+
+
+@pytest.mark.parametrize(
+    "ac, accessed, message",
+    [
+        ("11.0", "", "required when max_ac_kw is given"),
+        ("", "2026-12-04", "access date given but max_ac_kw is empty"),
+        ("11.0", "04/12/2026", "is not an ISO date"),
+    ],
+)
+def test_ac_access_date_rules(tmp_path, ac, accessed, message):
+    header, rows = _with("max_ac_accessed_on", accessed)
+    rows[0][header.index("max_ac_kw")] = ac
+    if not ac:
+        rows[0][header.index("max_ac_source_url")] = ""
+        rows[0][header.index("max_ac_source_type")] = ""
+    with pytest.raises(CuratedVehicleError, match=message):
         load_curated_vehicles(_write(tmp_path, header, rows))
 
 

@@ -2,7 +2,8 @@
 
 Rules (ADR 0009, issue #28):
   * every curated value has its own source URL and source type; each becomes one Provenance in
-    `Vehicle.field_provenance` (status=STATIC, retrieved_at=accessed_on);
+    `Vehicle.field_provenance` (status=STATIC, retrieved_at=accessed_on, except max_ac_kw, which
+    uses its own max_ac_accessed_on: required with a value, empty without one);
   * source types: MANUFACTURER, FUELECONOMY or THIRD_PARTY (contracts v0.4); FUELECONOMY URLs must
     point at fueleconomy.gov;
   * `usable_kwh_basis` must be "usable": a nominal/gross capacity is never loaded as usable;
@@ -46,6 +47,7 @@ COLUMNS: tuple[str, ...] = (
     "max_ac_kw",
     "max_ac_source_url",
     "max_ac_source_type",
+    "max_ac_accessed_on",
     "accessed_on",
     "aliases",
 )
@@ -164,10 +166,7 @@ def _parse_row(row: dict[str, str], where: str) -> Vehicle:
     if len(set(aliases)) != len(aliases):
         raise err("aliases", "duplicate alias in the same row")
 
-    try:
-        accessed = datetime.fromisoformat(row["accessed_on"]).replace(tzinfo=timezone.utc)
-    except ValueError:
-        raise err("accessed_on", f"{row['accessed_on']!r} is not an ISO date (YYYY-MM-DD)") from None
+    accessed = _date(row, "accessed_on", err)
 
     present = {
         "usable_kwh": True,
@@ -176,6 +175,14 @@ def _parse_row(row: dict[str, str], where: str) -> Vehicle:
         "max_ac_kw": numbers["max_ac_kw"] is not None,
         "adapters": bool(adapters),
     }
+    # max_ac_kw was curated later than the rest of the row (#220), so it carries its own access
+    # date: the row-level accessed_on would misdate it (and re-dating the row would misdate the rest).
+    if present["max_ac_kw"] and not row["max_ac_accessed_on"]:
+        raise err("max_ac_accessed_on", "required when max_ac_kw is given")
+    if not present["max_ac_kw"] and row["max_ac_accessed_on"]:
+        raise err("max_ac_accessed_on", "access date given but max_ac_kw is empty")
+    field_accessed = {"max_ac_kw": _date(row, "max_ac_accessed_on", err) if present["max_ac_kw"] else None}
+
     field_provenance: dict[str, Provenance] = {}
     for field, (url_col, type_col) in PROVENANCE_COLUMNS.items():
         url, stype = row[url_col], row[type_col]
@@ -183,7 +190,8 @@ def _parse_row(row: dict[str, str], where: str) -> Vehicle:
             if url or stype:
                 raise err(url_col, f"source given but {field} is empty")
             continue
-        field_provenance[field] = _provenance(url, stype, url_col, type_col, accessed, err)
+        when = field_accessed.get(field) or accessed
+        field_provenance[field] = _provenance(url, stype, url_col, type_col, when, err)
 
     return Vehicle(
         vehicle_id=vid,
@@ -200,6 +208,13 @@ def _parse_row(row: dict[str, str], where: str) -> Vehicle:
         aliases=aliases,
         field_provenance=field_provenance,
     )
+
+
+def _date(row: dict[str, str], column: str, err: Any) -> datetime:
+    try:
+        return datetime.fromisoformat(row[column]).replace(tzinfo=timezone.utc)
+    except ValueError:
+        raise err(column, f"{row[column]!r} is not an ISO date (YYYY-MM-DD)") from None
 
 
 def _number(row: dict[str, str], name: str, err: Any) -> float | None:
