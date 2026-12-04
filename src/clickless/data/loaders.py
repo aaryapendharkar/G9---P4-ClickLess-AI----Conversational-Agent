@@ -19,6 +19,13 @@ from .place_names import place_key
 
 _NEGATION = re.compile(r"\b(not|neither|nor|isn'?t|aren'?t|don'?t|doesn'?t)\b|n't\b")
 _LABEL_WORD = re.compile(r"[a-z0-9.]+")
+# A model year written next to a vehicle name (ADR 0023): "2022 Ioniq 5", "2022 Hyundai Ioniq 5"
+# (up to two words in between, e.g. the make, but not words like "in"/"my"), or "Ioniq 5 2022".
+# Years outside 2010-2039 and years elsewhere in the request ("by 2027 in my Ioniq 5") are not
+# read as model years.
+_LINK_WORDS = r"(?:in|on|by|for|my|our|his|her|their|the|a|an|with|at|from|to|and|or|of|is|was|until|before|after)"
+_YEAR_BEFORE = re.compile(r"\b(20[1-3]\d)\s+(?:(?!" + _LINK_WORDS + r"\s)[a-z][\w.'-]*\s+){0,2}$")
+_YEAR_AFTER = re.compile(r"^\s+(20[1-3]\d)\b")
 
 
 def _phrase_spans(text: str, phrase: str) -> list[tuple[int, int]]:
@@ -140,7 +147,7 @@ class DataStore:
         v = self.vehicles[vehicle_id]
         return " ".join(str(part) for part in (v.model_year, v.make, v.model, v.variant) if part)
 
-    def find_vehicles(self, text: str, among: list[str] | None = None) -> list[Vehicle]:
+    def find_vehicles(self, text: str, among: list[str] | None = None, year_text: str | None = None) -> list[Vehicle]:
         """Vehicles whose aliases (whole words) cover the most characters of `text`.
 
         Each vehicle scores the union of the text spans its aliases match, so the variant that
@@ -156,9 +163,31 @@ class DataStore:
         replies such as "the RWD one" or "long range" pick the one option they name; words shared
         by several options ("model 3") or naming several options at once resolve nothing.
 
-        TODO(Deepti/Aarya): model-year disambiguation ("2022 Ioniq 5" when only a 2024 variant is
-        curated) -- today the year in the text is ignored.
+        Model year (ADR 0023): a year written next to the matched vehicle name keeps only the
+        vehicles of that model year, and none if no curated vehicle has it. "2022 Ioniq 5" when only
+        the 2024 Ioniq 5 is curated returns [] (unresolved), so a parser never silently swaps in
+        another year's battery and charging data. `model_year_conflict` says which year was asked
+        for and which curated years exist. `year_text` (default: `text`) is where the year is
+        looked for: a parser that passes only the extracted vehicle phrase passes the whole
+        request here, so a year the extraction dropped is still seen.
         """
+        found = self._alias_matches(text, among)
+        year = self._stated_model_year(year_text if year_text is not None else text, found)
+        if year is None:
+            return found
+        return [v for v in found if v.model_year == year]
+
+    def model_year_conflict(self, text: str, year_text: str | None = None) -> tuple[int, list[Vehicle]] | None:
+        """(stated year, curated matches) when the text names a curated vehicle with a model year
+        that no matching curated vehicle has: "2022 Ioniq 5" -> (2022, [2024 Ioniq 5]). Else None.
+        For the clarification wording (ADR 0023); `find_vehicles` already returns [] for it."""
+        found = self._alias_matches(text, None)
+        year = self._stated_model_year(year_text if year_text is not None else text, found)
+        if year is None or any(v.model_year == year for v in found):
+            return None
+        return year, found
+
+    def _alias_matches(self, text: str, among: list[str] | None) -> list[Vehicle]:
         low = text.lower()
         if among is not None and _NEGATION.search(low):
             return []  # "not the RWD one": safer to ask again than to pick by the words left over
@@ -178,6 +207,18 @@ class DataStore:
             if picked is not None:
                 return [picked]
         return found
+
+    @staticmethod
+    def _stated_model_year(text: str, vehicles: list[Vehicle]) -> int | None:
+        """The year written next to one of these vehicles' names in `text`, if any."""
+        low = text.lower()
+        for v in vehicles:
+            for alias in v.aliases:
+                for start, end in _phrase_spans(low, alias):
+                    m = _YEAR_BEFORE.search(low[:start]) or _YEAR_AFTER.match(low[end:])
+                    if m:
+                        return int(m.group(1))
+        return None
 
     def _pick_by_distinguishing_words(self, low: str, options: list[Vehicle]) -> Vehicle | None:
         """The one option whose label words, unique among `options`, appear in `low`; else None."""

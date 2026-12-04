@@ -20,7 +20,11 @@
    missing or ambiguous → `clarification_required: true` and list it in `missing_safety_fields`.
    Ambiguous examples: "my Tesla" (which model/year?), "half a tank", "Springfield".
 3. `vehicle_id` must exist in `data/curated/vehicles.csv`. Unsupported vehicle → category
-   `infeasible` with a note.
+   `infeasible` with a note. A model year the table doesn't have ("2022 Ioniq 5" when only the
+   2024 Ioniq 5 is curated) is **not** that curated row: leave `vehicle_id` out, list
+   `vehicle_id` in `missing_safety_fields` and set `clarification_required: true` (ADR 0023).
+   With no year, or the curated year, use the curated row as usual. (Labels for future items
+   only; the frozen benchmark has no such item.)
 4. **Places** (`origin`, `destination`): write gold places in geocodable form, `"City, ST"`
    ("Flagstaff, AZ"), or `"Landmark, City, ST"` for a named place ("Denver International
    Airport, Denver, CO"). This is the one exception to rule 1, and it is narrow:
