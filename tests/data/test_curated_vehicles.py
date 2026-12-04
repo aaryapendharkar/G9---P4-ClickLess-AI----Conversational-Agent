@@ -53,6 +53,39 @@ def curated_store(vehicles, tmp_path_factory):
     return DataStore([], list(vehicles.values()), [], {}, tmp_path_factory.mktemp("routes"))
 
 
+# Onboard-charger AC input rating in kW (ADR 0022, #220). None = no defensible source: the
+# 2024 Mach-E ER AWD has no Ford statement and secondary sources disagree (10.5 / 11 / 11.5 kW).
+EXPECTED_AC: dict[str, float | None] = {
+    "tesla-model-3-lr-awd-2024": 11.5,
+    "tesla-model-3-rwd-2024": 7.7,
+    "tesla-model-y-lr-awd-2024": 11.5,
+    "chevrolet-bolt-euv-2023": 11.0,
+    "chevrolet-equinox-ev-fwd-2024": 11.5,
+    "ford-mustang-mach-e-er-awd-2024": None,
+    "ford-f-150-lightning-er-2024": 11.3,  # 2024 standard 48 A charger, not the fleet-only 19.2 kW option
+    "hyundai-ioniq-5-lr-rwd-2024": 10.9,
+    "hyundai-ioniq-6-lr-rwd-2024": 10.9,
+    "kia-ev6-lr-rwd-2024": 10.9,
+    "kia-ev9-lr-rwd-2024": 10.9,
+    "nissan-leaf-sv-plus-2024": 6.6,
+    "rivian-r1s-dual-large-2023": 11.5,
+    "volkswagen-id4-pro-rwd-2024": 11.0,
+    "bmw-i4-edrive40-2024": 11.0,
+}
+
+
+def test_ac_expectations_cover_every_vehicle():
+    assert set(EXPECTED_AC) == set(EXPECTED)
+
+
+@pytest.mark.parametrize("vid", sorted(EXPECTED))
+def test_ac_limit_never_exceeds_a_48_amp_240_volt_input(vehicles, vid):
+    """Every curated vehicle is single-phase US L2 hardware: no listed standard charger is above
+    48 A x 240 V. A larger value would be an optional or fleet charger (never curated, ADR 0022)."""
+    ac = vehicles[vid].max_ac_kw
+    assert ac is None or ac <= 48 * 240 / 1000
+
+
 # ------------------------------------------------------------------ the 15 rows
 
 
@@ -66,8 +99,7 @@ def test_values_connectors_and_adapters(vehicles, vid):
     usable, dc, native, adapters = EXPECTED[vid]
     assert v.usable_kwh == usable
     assert v.max_dc_kw == dc
-    # AC limits remain unknown until a value and its source are curated together.
-    assert v.max_ac_kw is None
+    assert v.max_ac_kw == EXPECTED_AC[vid]
     assert v.native_connectors == native
     assert v.adapters == adapters
     assert 0.08 <= v.efficiency_kwh_per_km <= 0.60
@@ -77,7 +109,11 @@ def test_values_connectors_and_adapters(vehicles, vid):
 @pytest.mark.parametrize("vid", sorted(EXPECTED))
 def test_field_level_provenance(vehicles, csv_rows, vid):
     v, row = vehicles[vid], csv_rows[vid]
-    expected_fields = {"usable_kwh", "efficiency_kwh_per_km", "max_dc_kw"} | ({"adapters"} if v.adapters else set())
+    expected_fields = (
+        {"usable_kwh", "efficiency_kwh_per_km", "max_dc_kw"}
+        | ({"adapters"} if v.adapters else set())
+        | ({"max_ac_kw"} if v.max_ac_kw is not None else set())
+    )
     assert set(v.field_provenance) == expected_fields
     for field, url_col, type_col in [
         ("usable_kwh", "usable_kwh_source_url", "usable_kwh_source_type"),
@@ -244,6 +280,8 @@ def test_known_ac_limit_requires_matching_provenance(tmp_path):
     """A vehicle-specific AC limit cannot be loaded as an unsourced fact."""
 
     header, rows = _with("max_ac_kw", "11.0")
+    rows[0][header.index("max_ac_source_url")] = ""
+    rows[0][header.index("max_ac_source_type")] = ""
 
     with pytest.raises(CuratedVehicleError, match="https source URL"):
         load_curated_vehicles(_write(tmp_path, header, rows))
@@ -256,6 +294,7 @@ def test_ac_provenance_without_a_limit_is_rejected(tmp_path):
         "max_ac_source_url",
         "https://example.com/onboard-charger",
     )
+    rows[0][header.index("max_ac_kw")] = ""
 
     with pytest.raises(
         CuratedVehicleError,

@@ -73,6 +73,19 @@ values for implementation and testing. Using the new curated values in a
 snapshot-backed evaluation requires a separately governed snapshot-v2; this
 ADR does not modify snapshot-v1 or the published final results.
 
+**Curated values (#220).** `data/curated/vehicles.csv` carries a sourced
+`max_ac_kw` for 14 of the 15 vehicles. The 2024 Mustang Mach-E Extended Range
+AWD stays empty: Ford states no onboard-charger rating for it, and secondary
+sources disagree (10.5, 11 or 11.5 kW). Values follow the ADR 0009 source
+rules: a manufacturer statement first, otherwise a listed third-party source;
+the standard charger only (the fleet-only 19.2 kW F-150 Lightning charger and
+the 19.2 kW Equinox EV 3RS eAWD option are not used); the lower figure when two
+acceptable sources disagree. The curated CSV is read only by
+`build_snapshot.py`. Runtime data comes from a built snapshot or from
+`data/fixtures/`, and neither carries these values, so **they change no
+planner output, test fixture or published result until a separately approved
+snapshot-v2 is built from this table.**
+
 ## Alternatives considered
 
 ### Continue using station power without a vehicle limit
