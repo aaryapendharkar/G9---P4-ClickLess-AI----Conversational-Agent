@@ -171,7 +171,7 @@ class Pipeline:
             "llm": lambda: LLMParser(store, cfg.get("llm", {})),
         }[comp["parser"]]()
         self.clarifier = (
-            TemplateClarifier() if comp["incomplete_request"] == "clarify" else None
+            TemplateClarifier(store) if comp["incomplete_request"] == "clarify" else None
         )
         self.router = _build_router(
             cfg,
