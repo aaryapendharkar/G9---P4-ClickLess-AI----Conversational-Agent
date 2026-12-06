@@ -135,3 +135,46 @@ def test_ambiguous_battery_number_reasks_same_question(pipe_a):
     assert retry.clarification.field == "start_soc_pct"
     assert retry.request.request_id == "battery-hint"
     assert "% or the word percent" in retry.clarification.question
+
+
+def test_config_c_model_year_confirmation_plans_only_after_answer(store):
+    from clickless.config import load_config
+    from clickless.pipeline import build_pipeline
+    from clickless.retrieval.tfidf_matcher import TfidfMatcher
+
+    pipe_c = build_pipeline(load_config("C"), store)
+    pipe_c.matcher = TfidfMatcher(store)
+    first = pipe_c.run(
+        "Phoenix to Flagstaff in my 2023 Spark LR with 65% battery",
+        request_id="config-c-year-confirm",
+    )
+
+    assert first.status == "needs_clarification"
+    assert first.alternatives == []
+    assert first.clarification.field == "vehicle_id"
+    assert first.clarification.options == ["fixture-spark-lr-2025"]
+
+    completed = pipe_c.continue_clarification("config-c-year-confirm", "1")
+
+    assert completed.status in {"ok", "infeasible"}
+    assert completed.request.vehicle_id == "fixture-spark-lr-2025"
+    assert completed.request.request_id == "config-c-year-confirm"
+
+
+def test_config_c_model_year_conflict_can_name_another_curated_vehicle(store):
+    from clickless.config import load_config
+    from clickless.pipeline import build_pipeline
+    from clickless.retrieval.tfidf_matcher import TfidfMatcher
+
+    pipe_c = build_pipeline(load_config("C"), store)
+    pipe_c.matcher = TfidfMatcher(store)
+    first = pipe_c.run(
+        "Phoenix to Flagstaff in my 2023 Spark LR with 65% battery",
+        request_id="config-c-year-other",
+    )
+
+    completed = pipe_c.continue_clarification("config-c-year-other", "Comet AWD")
+
+    assert first.status == "needs_clarification"
+    assert completed.status in {"ok", "infeasible"}
+    assert completed.request.vehicle_id == "fixture-comet-awd-2026"

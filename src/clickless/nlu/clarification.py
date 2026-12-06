@@ -92,7 +92,8 @@ def merge_answer(
         if selected_option:
             return _replace_request(parse, vehicle_id=selected_option)
         matches = store.find_vehicles(answer, among=question.options or None)
-        if not matches and "available data" in question.question.casefold():
+        is_model_year_conflict = store.model_year_conflict(parse.request.raw_text) is not None
+        if not matches and is_model_year_conflict:
             # A model-year conflict explicitly offers the driver a second path: name another
             # curated vehicle. Generic ambiguity questions remain restricted to their options.
             matches = store.find_vehicles(answer)
