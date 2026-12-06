@@ -236,14 +236,20 @@ class LLMParser:
         )
         # The whole request is searched for a model year too: the extraction may drop "2022" from
         # "2022 Ioniq 5", and a stated non-curated year must never resolve (ADR 0023).
-        matching_vehicles = (
-            self.store.find_vehicles(vehicle_text, year_text=f"{vehicle_text} . {text}")
-            if isinstance(vehicle_text, str)
-            else []
-        )
-
+        year_conflict = self.store.model_year_conflict(text)
+        if year_conflict is not None:
+            _, conflict_options = year_conflict
+            matching_vehicles = []
+        else:
+            matching_vehicles = (
+                self.store.find_vehicles(vehicle_text, year_text=f"{vehicle_text} . {text}")
+                if isinstance(vehicle_text, str)
+                else []
+            )
         ambiguous: dict[str, list[str]] = {}
-        if len(matching_vehicles) == 1:
+        if year_conflict is not None:
+            ambiguous["vehicle_id"] = [vehicle.vehicle_id for vehicle in conflict_options]
+        elif len(matching_vehicles) == 1:
             request.vehicle_id = matching_vehicles[0].vehicle_id
         elif len(matching_vehicles) > 1:
             ambiguous["vehicle_id"] = [vehicle.vehicle_id for vehicle in matching_vehicles]
@@ -264,6 +270,8 @@ class LLMParser:
             if preference.key in priority_keys or preference.category.value in priority_keys:
                 preference.priority = "important"
         missing_fields = [field for field in request.missing_safety_critical() if field not in ambiguous]
+        if year_conflict is not None and "vehicle_id" not in missing_fields:
+            missing_fields.append("vehicle_id")
         return ParseResult(
             request=request,
             missing_fields=missing_fields,

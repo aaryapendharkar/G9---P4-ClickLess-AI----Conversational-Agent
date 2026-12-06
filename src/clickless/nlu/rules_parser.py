@@ -88,8 +88,12 @@ class RulesParser:
                 req.destination = self.store.geocode(m.group(2))
                 break
 
-        vehicles = self.store.find_vehicles(low)
-        if len(vehicles) == 1:
+        year_conflict = self.store.model_year_conflict(low)
+        vehicles = [] if year_conflict is not None else self.store.find_vehicles(low)
+        if year_conflict is not None:
+            _, conflict_options = year_conflict
+            ambiguous["vehicle_id"] = [vehicle.vehicle_id for vehicle in conflict_options]
+        elif len(vehicles) == 1:
             req.vehicle_id = vehicles[0].vehicle_id
         elif len(vehicles) > 1:
             ambiguous["vehicle_id"] = [v.vehicle_id for v in vehicles]
@@ -138,6 +142,8 @@ class RulesParser:
             if preference.key in priority_keys or preference.category.value in priority_keys:
                 preference.priority = "important"
         missing = [field for field in req.missing_safety_critical() if field not in ambiguous]
+        if year_conflict is not None and "vehicle_id" not in missing:
+            missing.append("vehicle_id")
         return ParseResult(
             request=req, missing_fields=missing, ambiguous_fields=ambiguous, parser=self.name
         )
