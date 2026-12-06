@@ -1,5 +1,7 @@
 """End-to-end Config A on fixtures. If this breaks on main, the integration captain fixes it first."""
 
+import pytest
+
 from clickless.config import load_config
 from clickless.pipeline import build_pipeline
 
@@ -138,6 +140,7 @@ def test_ambiguous_battery_number_reasks_same_question(pipe_a):
 
 
 def test_config_c_model_year_confirmation_plans_only_after_answer(store):
+    pytest.importorskip("rdflib")
     from clickless.config import load_config
     from clickless.pipeline import build_pipeline
     from clickless.retrieval.tfidf_matcher import TfidfMatcher
@@ -162,6 +165,7 @@ def test_config_c_model_year_confirmation_plans_only_after_answer(store):
 
 
 def test_config_c_model_year_conflict_can_name_another_curated_vehicle(store):
+    pytest.importorskip("rdflib")
     from clickless.config import load_config
     from clickless.pipeline import build_pipeline
     from clickless.retrieval.tfidf_matcher import TfidfMatcher
