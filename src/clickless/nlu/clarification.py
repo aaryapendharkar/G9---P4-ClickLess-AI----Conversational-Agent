@@ -92,6 +92,10 @@ def merge_answer(
         if selected_option:
             return _replace_request(parse, vehicle_id=selected_option)
         matches = store.find_vehicles(answer, among=question.options or None)
+        if not matches and "available data" in question.question.casefold():
+            # A model-year conflict explicitly offers the driver a second path: name another
+            # curated vehicle. Generic ambiguity questions remain restricted to their options.
+            matches = store.find_vehicles(answer)
         if len(matches) != 1:
             return parse
         return _replace_request(parse, vehicle_id=matches[0].vehicle_id)
@@ -121,7 +125,32 @@ def merge_answer(
 class TemplateClarifier:
     """Choose the highest-priority missing or ambiguous safety-critical field."""
 
+    def __init__(self, store: DataStore | None = None) -> None:
+        self.store = store
+
+    def _year_conflict_question(self, parse: ParseResult) -> ClarificationQuestion | None:
+        if self.store is None or "vehicle_id" not in parse.request.missing_safety_critical():
+            return None
+        conflict = self.store.model_year_conflict(parse.request.raw_text)
+        if conflict is None:
+            return None
+        requested_year, options = conflict
+        labels = [self.store.vehicle_label(vehicle.vehicle_id) for vehicle in options]
+        label_text = ", ".join(labels)
+        return ClarificationQuestion(
+            field="vehicle_id",
+            question=(
+                f"I only have data for {label_text}, not the {requested_year} model. "
+                "Plan with the available data, or name another vehicle?"
+            ),
+            options=[vehicle.vehicle_id for vehicle in options],
+        )
+
     def question_for(self, parse: ParseResult) -> ClarificationQuestion:
+        year_question = self._year_conflict_question(parse)
+        if year_question is not None:
+            return year_question
+
         for field in SAFETY_CRITICAL_FIELDS:
             options = parse.ambiguous_fields.get(field)
             if field == "start_soc_pct" and options:

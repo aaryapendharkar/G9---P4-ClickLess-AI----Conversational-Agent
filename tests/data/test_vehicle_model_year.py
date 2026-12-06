@@ -127,3 +127,35 @@ def test_config_c_asks_about_the_vehicle_before_planning(store, monkeypatch):
 def test_the_curated_year_still_plans(store):
     r = build_pipeline(load_config("A"), store).run(TRIP.format(vehicle="2025 Spark LR"), request_id="year-ok")
     assert r.status == "ok" and r.request.vehicle_id == "fixture-spark-lr-2025"
+
+
+def test_config_clarification_explains_model_year_conflict_and_options(store):
+    from clickless.nlu.clarification import TemplateClarifier
+    from clickless.nlu.rules_parser import RulesParser
+
+    parsed = RulesParser(store).parse(
+        "Phoenix to Flagstaff in my 2023 Spark LR with 65% battery", "year-question"
+    )
+    question = TemplateClarifier(store).question_for(parsed)
+
+    assert question.field == "vehicle_id"
+    assert "2023" in question.question and "2025" in question.question
+    assert question.options == ["fixture-spark-lr-2025"]
+
+
+def test_model_year_answer_can_pick_available_or_name_another_vehicle(store):
+    from clickless.nlu.clarification import TemplateClarifier, merge_answer
+    from clickless.nlu.rules_parser import RulesParser
+
+    parsed = RulesParser(store).parse(
+        "Phoenix to Flagstaff in my 2023 Spark LR with 65% battery", "year-answer"
+    )
+    question = TemplateClarifier(store).question_for(parsed)
+
+    selected = merge_answer(parsed, question, "1", store)
+    unavailable = merge_answer(parsed, question, "2023 Spark LR", store)
+    other = merge_answer(parsed, question, "Comet AWD", store)
+
+    assert selected.request.vehicle_id == "fixture-spark-lr-2025"
+    assert unavailable.request.vehicle_id is None
+    assert other.request.vehicle_id == "fixture-comet-awd-2026"
