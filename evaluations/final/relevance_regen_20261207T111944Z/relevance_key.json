@@ -1,0 +1,1544 @@
+{
+  "hriday-026": {
+    "P1": {
+      "plan_key": [
+        "afdc:422097"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:467701"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:311246"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "hriday-024": {
+    "P1": {
+      "plan_key": [
+        "afdc:307817",
+        "afdc:190807"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:465669",
+        "afdc:372076",
+        "afdc:190807"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:307817",
+        "afdc:154070",
+        "afdc:190807"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-018": {
+    "P1": {
+      "plan_key": [
+        "afdc:375836",
+        "afdc:420787",
+        "afdc:163553",
+        "afdc:440464"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:375836",
+        "afdc:420787",
+        "afdc:387120",
+        "afdc:135873"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:375836",
+        "afdc:420787",
+        "afdc:387120",
+        "afdc:195701"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "hriday-030": {
+    "P1": {
+      "plan_key": [
+        "afdc:465057"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:311224",
+        "afdc:348135"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:311224"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P4": {
+      "plan_key": [
+        "afdc:465057",
+        "afdc:347200"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-010": {
+    "P1": {
+      "plan_key": [
+        "afdc:349556"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:349556",
+        "afdc:316912"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:225937",
+        "afdc:349556"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P4": {
+      "plan_key": [
+        "afdc:471804"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        }
+      ]
+    },
+    "P5": {
+      "plan_key": [
+        "afdc:471804",
+        "afdc:349556"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-014": {
+    "P1": {
+      "plan_key": [
+        "afdc:448532",
+        "afdc:397999"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:448532"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:121745"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        }
+      ]
+    }
+  },
+  "hriday-002": {
+    "P1": {
+      "plan_key": [
+        "afdc:170207"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:220916"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:170207",
+        "afdc:220916"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-027": {
+    "P1": {
+      "plan_key": [
+        "afdc:319980",
+        "afdc:122651",
+        "afdc:371957"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:122651",
+        "afdc:389668"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:319980",
+        "afdc:371957"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-017": {
+    "P1": {
+      "plan_key": [
+        "afdc:227710",
+        "afdc:417424",
+        "afdc:323680",
+        "afdc:241138",
+        "afdc:469847"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:227710",
+        "afdc:417424",
+        "afdc:323680",
+        "afdc:241138",
+        "afdc:150228"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:227710",
+        "afdc:417424",
+        "afdc:323680",
+        "afdc:470482",
+        "afdc:302099"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P4": {
+      "plan_key": [
+        "afdc:227710",
+        "afdc:417424",
+        "afdc:323680",
+        "afdc:241138",
+        "afdc:422996"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        }
+      ]
+    },
+    "P5": {
+      "plan_key": [
+        "afdc:227710",
+        "afdc:417424",
+        "afdc:323680",
+        "afdc:470482",
+        "afdc:422996"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P6": {
+      "plan_key": [
+        "afdc:227710",
+        "afdc:417424",
+        "afdc:323680",
+        "afdc:470482",
+        "afdc:469479"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "hriday-029": {
+    "P1": {
+      "plan_key": [
+        "afdc:459665",
+        "afdc:253745"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:459665",
+        "afdc:261473"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:459665",
+        "afdc:375431"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-008": {
+    "P1": {
+      "plan_key": [
+        "afdc:226780"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:256396"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:256396",
+        "afdc:226780"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "ian-012": {
+    "P1": {
+      "plan_key": [
+        "afdc:445975"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:396916"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:171467"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "hriday-004": {
+    "P1": {
+      "plan_key": [
+        "afdc:375807"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:189683"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:466563"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    }
+  },
+  "hriday-028": {
+    "P1": {
+      "plan_key": [
+        "afdc:446900"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:472227"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:446900",
+        "afdc:472227"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "ian-018": {
+    "P1": {
+      "plan_key": [
+        "afdc:371850",
+        "afdc:397535"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:165122",
+        "afdc:451875"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:371850",
+        "afdc:465436"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P4": {
+      "plan_key": [
+        "afdc:371850",
+        "afdc:465435"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-009": {
+    "P1": {
+      "plan_key": [
+        "afdc:250740"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:348135"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:163552"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    }
+  },
+  "hriday-015": {
+    "P1": {
+      "plan_key": [
+        "afdc:471433",
+        "afdc:153411",
+        "afdc:165415",
+        "afdc:195695",
+        "afdc:417779"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:471433",
+        "afdc:153411",
+        "afdc:238576",
+        "afdc:195695",
+        "afdc:165642"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:471433",
+        "afdc:153411",
+        "afdc:238576",
+        "afdc:195695",
+        "afdc:417779"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "hriday-006": {
+    "P1": {
+      "plan_key": [
+        "afdc:127934",
+        "afdc:355050"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:127934"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "hriday-016": {
+    "P1": {
+      "plan_key": [
+        "afdc:233514",
+        "afdc:220689",
+        "afdc:456570",
+        "afdc:170354"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:233514",
+        "afdc:220689",
+        "afdc:456570",
+        "afdc:450976"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:233514",
+        "afdc:220689",
+        "afdc:456570",
+        "afdc:458972"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    }
+  },
+  "ian-009": {
+    "P1": {
+      "plan_key": [
+        "afdc:190807"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:154070"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        },
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "ian-006": {
+    "P1": {
+      "plan_key": [
+        "afdc:163552"
+      ],
+      "returned_by": [
+        {
+          "config": "B",
+          "rank": 3
+        },
+        {
+          "config": "C",
+          "rank": 3
+        },
+        {
+          "config": "C-noKG",
+          "rank": 3
+        }
+      ]
+    },
+    "P2": {
+      "plan_key": [
+        "afdc:348135"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 3
+        }
+      ]
+    },
+    "P3": {
+      "plan_key": [
+        "afdc:462530"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 2
+        },
+        {
+          "config": "B",
+          "rank": 2
+        },
+        {
+          "config": "C",
+          "rank": 2
+        },
+        {
+          "config": "C-noKG",
+          "rank": 2
+        }
+      ]
+    },
+    "P4": {
+      "plan_key": [
+        "afdc:347200"
+      ],
+      "returned_by": [
+        {
+          "config": "A",
+          "rank": 1
+        },
+        {
+          "config": "B",
+          "rank": 1
+        },
+        {
+          "config": "C",
+          "rank": 1
+        },
+        {
+          "config": "C-noKG",
+          "rank": 1
+        }
+      ]
+    }
+  }
+}
