@@ -1,0 +1,404 @@
+{
+  "provenance": "TEST outputs for the 21-item relevance subset were regenerated at frozen commit e810f93 (snapshot 96dfbabb4837, qwen3:8b 500a1f067a9f) on a Colab T4 after the original run directory was lost; 21/21 items reproduced the graded plans exactly; 0 LLM fallbacks.",
+  "regeneration": "Regenerated with scripts/regen_relevance.ipynb; nDCG computed with scripts/compute_ndcg.py.",
+  "key": "The key was kept private during grading; it is published after grading closed, for reproducibility.",
+  "labels": "The relevance grades are reported as labels, not as a blind double annotation: the second rater's file was submitted after the first was already on main, so independence cannot be shown and no agreement statistic (κ) is reported (#218). The two files agree on all 70 plans, so the gain (mean of the two grades) equals either rater's grade and no pair needed adjudication.",
+  "handling": "Gain = mean of the two raters' grades, and a returned plan outside the item's pool gets gain 0 (benchmark/labels/relevance/README.md). The ideal ranking is the best 3 of all pooled graded plans for the item (A, B, C, C-noKG; `pooled_ndcg_at_k`, #197). An item a configuration returned no plan for (empty `ranked_top3`, e.g. rejected_incomplete) scores 0 and stays in the denominator (`pooled_ndcg_at_k`). An `infeasible` result still records the ranker's relaxed plans in `ranked_top3`, and those are scored as returned. An item whose pooled plans are all graded 0 has ideal DCG 0, so nDCG is undefined; `ndcg_at_k` leaves it out for every configuration alike.",
+  "frozen_commit": "e810f934b0fe853c4a44813d3f03fdaecb7c8643",
+  "original_run": "20261128T100314Z (lost)",
+  "regenerated_run": "evaluations/final/relevance_regen_20261207T111944Z/",
+  "selection": "benchmark/labels/relevance/selection.json",
+  "grades": "benchmark/labels/relevance/packets/{manas,aarya}.jsonl (#210, #218)",
+  "metric": "nDCG@3 (evaluation.metrics.planning.pooled_ndcg_at_k)",
+  "k": 3,
+  "bootstrap": {
+    "method": "percentile, evaluation.metrics.stats.bootstrap_ci",
+    "n": 10000,
+    "seed": 573
+  },
+  "paired_test": "Wilcoxon signed-rank, two-sided (evaluation.metrics.stats.wilcoxon; zero differences dropped)",
+  "items_selected": 21,
+  "items_scored": 17,
+  "items_ideal_dcg_zero": [
+    "hriday-026",
+    "hriday-024",
+    "hriday-014",
+    "hriday-002"
+  ],
+  "n_plans": 70,
+  "grades_agreement": {
+    "raters": [
+      "manas",
+      "aarya"
+    ],
+    "pairs_identical": 70,
+    "pairs_differing_by_2_or_more": 0
+  },
+  "runs": {
+    "A": "evaluations/final/relevance_regen_20261207T111944Z/A_items_20261207T114329Z.json",
+    "B": "evaluations/final/relevance_regen_20261207T111944Z/B_items_20261207T121604Z.json",
+    "C": "evaluations/final/relevance_regen_20261207T111944Z/C_items_20261207T124253Z.json",
+    "C-noKG": "evaluations/final/relevance_regen_20261207T111944Z/C-noKG_items_20261207T130936Z.json"
+  },
+  "llm_fallbacks": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "C-noKG": 0
+  },
+  "parser_used": {
+    "A": [
+      "rules"
+    ],
+    "B": [
+      "llm"
+    ],
+    "C": [
+      "llm"
+    ],
+    "C-noKG": [
+      "llm"
+    ]
+  },
+  "results": {
+    "A": {
+      "ndcg_at_3": 0.6985627171757995,
+      "ci95": [
+        0.4862929338890343,
+        0.8842173520160467
+      ],
+      "n_items": 17,
+      "n_no_plan_scored_0": 2,
+      "no_plan_items": {
+        "hriday-027": "rejected_incomplete",
+        "hriday-015": "rejected_incomplete"
+      }
+    },
+    "B": {
+      "ndcg_at_3": 0.9563484556510704,
+      "ci95": [
+        0.8832851465962586,
+        1.0
+      ],
+      "n_items": 17,
+      "n_no_plan_scored_0": 0,
+      "no_plan_items": {}
+    },
+    "C": {
+      "ndcg_at_3": 0.9563484556510704,
+      "ci95": [
+        0.8832851465962586,
+        1.0
+      ],
+      "n_items": 17,
+      "n_no_plan_scored_0": 0,
+      "no_plan_items": {}
+    },
+    "C-noKG": {
+      "ndcg_at_3": 0.9563484556510704,
+      "ci95": [
+        0.8832851465962586,
+        1.0
+      ],
+      "n_items": 17,
+      "n_no_plan_scored_0": 0,
+      "no_plan_items": {}
+    }
+  },
+  "paired": [
+    {
+      "pair": "A vs B",
+      "mean_diff": -0.25778573847527086,
+      "statistic": 0.0,
+      "p_value": 0.026014479622894226,
+      "n": 17,
+      "n_nonzero": 6,
+      "n_a_higher": 0,
+      "n_b_higher": 6
+    },
+    {
+      "pair": "A vs C",
+      "mean_diff": -0.25778573847527086,
+      "statistic": 0.0,
+      "p_value": 0.026014479622894226,
+      "n": 17,
+      "n_nonzero": 6,
+      "n_a_higher": 0,
+      "n_b_higher": 6
+    },
+    {
+      "pair": "B vs C",
+      "mean_diff": 0.0,
+      "statistic": null,
+      "p_value": null,
+      "n": 17,
+      "n_nonzero": 0,
+      "n_a_higher": 0,
+      "n_b_higher": 0
+    },
+    {
+      "pair": "C vs C-noKG",
+      "mean_diff": 0.0,
+      "statistic": null,
+      "p_value": null,
+      "n": 17,
+      "n_nonzero": 0,
+      "n_a_higher": 0,
+      "n_b_higher": 0
+    }
+  ],
+  "per_item": {
+    "hriday-026": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "C-noKG": null,
+      "status": {
+        "A": "infeasible",
+        "B": "infeasible",
+        "C": "infeasible",
+        "C-noKG": "infeasible"
+      }
+    },
+    "hriday-024": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "C-noKG": null,
+      "status": {
+        "A": "infeasible",
+        "B": "infeasible",
+        "C": "infeasible",
+        "C-noKG": "infeasible"
+      }
+    },
+    "hriday-018": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-030": {
+      "A": 0.5158474921363962,
+      "B": 0.7579237460681981,
+      "C": 0.7579237460681981,
+      "C-noKG": 0.7579237460681981,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-010": {
+      "A": 0.3597186998521971,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-014": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "C-noKG": null,
+      "status": {
+        "A": "ok",
+        "B": "infeasible",
+        "C": "infeasible",
+        "C-noKG": "infeasible"
+      }
+    },
+    "hriday-002": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "C-noKG": null,
+      "status": {
+        "A": "infeasible",
+        "B": "infeasible",
+        "C": "infeasible",
+        "C-noKG": "infeasible"
+      }
+    },
+    "hriday-027": {
+      "A": 0.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "rejected_incomplete",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-017": {
+      "A": 0.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-029": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-008": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "ian-012": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-004": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-028": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "ian-018": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-009": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-015": {
+      "A": 0.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "rejected_incomplete",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-006": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "hriday-016": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "ian-009": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "C-noKG": 1.0,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    },
+    "ian-006": {
+      "A": 0.0,
+      "B": 0.5,
+      "C": 0.5,
+      "C-noKG": 0.5,
+      "status": {
+        "A": "ok",
+        "B": "ok",
+        "C": "ok",
+        "C-noKG": "ok"
+      }
+    }
+  }
+}

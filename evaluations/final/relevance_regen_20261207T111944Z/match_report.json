@@ -1,0 +1,1526 @@
+{
+  "purpose": "regenerated TEST outputs for the 21 relevance items; the original run 20261128T100314Z was lost",
+  "frozen_commit": "e810f934b0fe853c4a44813d3f03fdaecb7c8643",
+  "main_commit_read": "f5697b68161076fdbe8a45a7c6ed1c786a42bda6",
+  "stamp": "20261207T111944Z",
+  "snapshot_id": {
+    "A": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)",
+    "B": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)",
+    "C": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)",
+    "C-noKG": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)"
+  },
+  "model": "qwen3:8b",
+  "model_id": "500a1f067a9f",
+  "ollama_version": "0.40.18",
+  "python": "3.13.16",
+  "packages": [
+    "joblib==1.6.0",
+    "numpy==2.4.6",
+    "pydantic==2.14.4",
+    "PyYAML==6.0.4",
+    "rdflib==7.6.0",
+    "requests==2.32.4",
+    "scikit-learn==1.6.1",
+    "scipy==1.16.3",
+    "sentence-transformers==5.7.0",
+    "spacy==3.8.18",
+    "torch==2.14.1+cu130",
+    "transformers==5.24.0"
+  ],
+  "items_file": "/content/regen/items/relevance21_test.jsonl",
+  "outputs": {
+    "A": "A_items_20261207T114329Z.json",
+    "B": "B_items_20261207T121604Z.json",
+    "C": "C_items_20261207T124253Z.json",
+    "C-noKG": "C-noKG_items_20261207T130936Z.json"
+  },
+  "failed": {},
+  "per_config": {
+    "A": {
+      "n_rows": 21,
+      "status": {
+        "infeasible": 3,
+        "ok": 16,
+        "rejected_incomplete": 2
+      },
+      "parser_used": {
+        "rules": 21
+      },
+      "fallbacks": 0,
+      "fallback_reasons": {},
+      "fallback_ids": [],
+      "errors": [],
+      "rows_with_ranked_top3": 19,
+      "git_commit": "e810f934b0fe853c4a44813d3f03fdaecb7c8643",
+      "git_dirty": false,
+      "snapshot_id": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)",
+      "model_digest": "n/a",
+      "digest_check": "n/a",
+      "ollama_version": "n/a",
+      "seconds": 1312.4
+    },
+    "B": {
+      "n_rows": 21,
+      "status": {
+        "infeasible": 4,
+        "ok": 17
+      },
+      "parser_used": {
+        "llm": 21
+      },
+      "fallbacks": 0,
+      "fallback_reasons": {},
+      "fallback_ids": [],
+      "errors": [],
+      "rows_with_ranked_top3": 20,
+      "git_commit": "e810f934b0fe853c4a44813d3f03fdaecb7c8643",
+      "git_dirty": false,
+      "snapshot_id": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "digest_check": "match",
+      "ollama_version": "0.40.18",
+      "seconds": 1957.9
+    },
+    "C": {
+      "n_rows": 21,
+      "status": {
+        "infeasible": 4,
+        "ok": 17
+      },
+      "parser_used": {
+        "llm": 21
+      },
+      "fallbacks": 0,
+      "fallback_reasons": {},
+      "fallback_ids": [],
+      "errors": [],
+      "rows_with_ranked_top3": 20,
+      "git_commit": "e810f934b0fe853c4a44813d3f03fdaecb7c8643",
+      "git_dirty": false,
+      "snapshot_id": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "digest_check": "match",
+      "ollama_version": "0.40.18",
+      "seconds": 1609.3
+    },
+    "C-noKG": {
+      "n_rows": 21,
+      "status": {
+        "infeasible": 4,
+        "ok": 17
+      },
+      "parser_used": {
+        "llm": 21
+      },
+      "fallbacks": 0,
+      "fallback_reasons": {},
+      "fallback_ids": [],
+      "errors": [],
+      "rows_with_ranked_top3": 20,
+      "git_commit": "e810f934b0fe853c4a44813d3f03fdaecb7c8643",
+      "git_dirty": false,
+      "snapshot_id": "snapshot:96dfbabb4837 (frozen, created 2026-11-26T00:55:26.616109+00:00)",
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "digest_check": "match",
+      "ollama_version": "0.40.18",
+      "seconds": 1602.4
+    }
+  },
+  "n_items": 21,
+  "n_matched": 21,
+  "n_matched_all_fields_identical": 21,
+  "n_matched_plans": 70,
+  "match_rule": "same ordered station names (packets carry no station ids); ties broken by identical shown fields",
+  "items": [
+    {
+      "id": "hriday-026",
+      "category": "accessibility",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "infeasible",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P2",
+            "P1"
+          ]
+        },
+        "B": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P2",
+            "P1"
+          ]
+        },
+        "C": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P2",
+            "P1"
+          ]
+        },
+        "C-noKG": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P2",
+            "P1"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P2": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P3": {
+          "manas": 0,
+          "aarya": 0
+        }
+      }
+    },
+    {
+      "id": "hriday-024",
+      "category": "conflicting_prefs",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "infeasible",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "B": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P2": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P3": {
+          "manas": 0,
+          "aarya": 0
+        }
+      }
+    },
+    {
+      "id": "hriday-018",
+      "category": "multi_stop",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-030",
+      "category": "priority_tradeoff",
+      "status": "matched",
+      "packet_plans": 4,
+      "regenerated_plans": 4,
+      "matched_plans": 4,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P4"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 1,
+          "aarya": 1
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 1,
+          "aarya": 1
+        },
+        "P4": {
+          "manas": 1,
+          "aarya": 1
+        }
+      }
+    },
+    {
+      "id": "hriday-010",
+      "category": "rural",
+      "status": "matched",
+      "packet_plans": 5,
+      "regenerated_plans": 5,
+      "matched_plans": 5,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P4",
+            "P1",
+            "P5"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P3",
+            "P2"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P3",
+            "P2"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P3",
+            "P2"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P3": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P4": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P5": {
+          "manas": 0,
+          "aarya": 0
+        }
+      }
+    },
+    {
+      "id": "hriday-014",
+      "category": "sparse_charging",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P1"
+          ]
+        },
+        "B": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": []
+        },
+        "C": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": []
+        },
+        "C-noKG": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": []
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P2": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P3": {
+          "manas": 0,
+          "aarya": 0
+        }
+      }
+    },
+    {
+      "id": "hriday-002",
+      "category": "urban",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "infeasible",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "B": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "infeasible",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P2": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P3": {
+          "manas": 0,
+          "aarya": 0
+        }
+      }
+    },
+    {
+      "id": "hriday-027",
+      "category": "accessibility",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "rejected_incomplete",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": []
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 2,
+          "aarya": 2
+        }
+      }
+    },
+    {
+      "id": "hriday-017",
+      "category": "multi_stop",
+      "status": "matched",
+      "packet_plans": 6,
+      "regenerated_plans": 6,
+      "matched_plans": 6,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P4",
+            "P1",
+            "P2"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P6",
+            "P5",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P6",
+            "P5",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P6",
+            "P5",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P2": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P3": {
+          "manas": 1,
+          "aarya": 1
+        },
+        "P4": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P5": {
+          "manas": 1,
+          "aarya": 1
+        },
+        "P6": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-029",
+      "category": "priority_tradeoff",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-008",
+      "category": "rural",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P3": {
+          "manas": 2,
+          "aarya": 2
+        }
+      }
+    },
+    {
+      "id": "ian-012",
+      "category": "sparse_charging",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-004",
+      "category": "urban",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P1"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P1"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P1"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P1"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 2,
+          "aarya": 2
+        }
+      }
+    },
+    {
+      "id": "hriday-028",
+      "category": "accessibility",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 1,
+          "aarya": 1
+        },
+        "P2": {
+          "manas": 1,
+          "aarya": 1
+        },
+        "P3": {
+          "manas": 1,
+          "aarya": 1
+        }
+      }
+    },
+    {
+      "id": "ian-018",
+      "category": "multi_stop",
+      "status": "matched",
+      "packet_plans": 4,
+      "regenerated_plans": 4,
+      "matched_plans": 4,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P3",
+            "P4"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P4": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-009",
+      "category": "rural",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1",
+            "P3"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-015",
+      "category": "multi_stop",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "rejected_incomplete",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": []
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-006",
+      "category": "rural",
+      "status": "matched",
+      "packet_plans": 2,
+      "regenerated_plans": 2,
+      "matched_plans": 2,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P2",
+            "P1"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "hriday-016",
+      "category": "multi_stop",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P3",
+            "P2"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P3",
+            "P2"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P1",
+            "P3",
+            "P2"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "ian-009",
+      "category": "rural",
+      "status": "matched",
+      "packet_plans": 3,
+      "regenerated_plans": 3,
+      "matched_plans": 3,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P3",
+            "P1",
+            "P2"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P2": {
+          "manas": 2,
+          "aarya": 2
+        },
+        "P3": {
+          "manas": 3,
+          "aarya": 3
+        }
+      }
+    },
+    {
+      "id": "ian-006",
+      "category": "rural",
+      "status": "matched",
+      "packet_plans": 4,
+      "regenerated_plans": 4,
+      "matched_plans": 4,
+      "reasons": [],
+      "warnings": [],
+      "per_config": {
+        "A": {
+          "status": "ok",
+          "parser_used": "rules",
+          "fallback_reason": null,
+          "top3": [
+            "P4",
+            "P3",
+            "P2"
+          ]
+        },
+        "B": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P4",
+            "P3",
+            "P1"
+          ]
+        },
+        "C": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P4",
+            "P3",
+            "P1"
+          ]
+        },
+        "C-noKG": {
+          "status": "ok",
+          "parser_used": "llm",
+          "fallback_reason": null,
+          "top3": [
+            "P4",
+            "P3",
+            "P1"
+          ]
+        }
+      },
+      "grades": {
+        "P1": {
+          "manas": 3,
+          "aarya": 3
+        },
+        "P2": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P3": {
+          "manas": 0,
+          "aarya": 0
+        },
+        "P4": {
+          "manas": 0,
+          "aarya": 0
+        }
+      }
+    }
+  ]
+}
