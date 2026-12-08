@@ -2,11 +2,11 @@
 
 - Status: accepted
 - Date: 2026-12-04
-- Owners: Aarya (vehicle data, matching, labels), Deepti (Config C clarification wording, follow-up)
+- Owners: Aarya (vehicle data, matching, labels), Deepti (Config C clarification wording, #223)
 - Required approvers: two teammates, including Hriday (planning boundary)
-- Approved: Hriday (2026-12-04), Ian (2026-12-04), in PR #222. Deepti (grounding) was asked to
-  review and had not responded when this was merged; her Config C wording follow-up stays open
-  on #188.
+- Approved: Hriday (2026-12-04), Ian (2026-12-04), in PR #222. Deepti (grounding) reviewed it
+  after the merge with no changes requested, and completed the Config C wording in #223, which
+  closed #188.
 - Related: issue #188, ADR 0009 (vehicle table), ADR 0014 (clarification options), ADR 0022
 
 ## Context
@@ -51,12 +51,14 @@ my Ioniq 5" has no model year. A wrong reading can only make the request unresol
 reject), never pick a vehicle. The LLM parser passes the whole request as `year_text`, because its
 extraction may drop the year from the vehicle phrase.
 
-**Clarification wording (Deepti, follow-up).** `DataStore.model_year_conflict(text)` returns the
-stated year and the curated matches, e.g. `(2022, [2024 Ioniq 5])`. Config C can then say: "I only
-have data for the 2024 Hyundai IONIQ 5 Long Range RWD, not the 2022 model, and range and charging
-can differ by year. Plan with the 2024 data, or name another vehicle?" It offers the curated ids
-as options and plans only after the driver confirms one. Until that wording lands, Config C asks
-the existing vehicle question, which is safe but less specific.
+**Clarification wording (Deepti, #223).** `TemplateClarifier` uses
+`DataStore.model_year_conflict(text)`, which returns the stated year and the curated matches, e.g.
+`(2023, [2025 Spark LR])`. Config C then asks "I only have data for <curated vehicle(s)>, not the
+<year> model. Plan with the available data, or name another vehicle?" and offers the curated ids as
+options. It plans only after the driver picks one (by number or by naming it) or names another
+curated vehicle. Repeating the unavailable year, or naming another vehicle with an unavailable
+year, re-asks. Small follow-ups are noted on #223: accepting "yes" when one option is offered, and
+listing several trims with "or".
 
 **Labels.** The annotation guide (rule 3) records the same rule for future items: a non-curated
 year means `vehicle_id` is missing and clarification is required.
