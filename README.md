@@ -41,25 +41,32 @@ All three share the same planner and verifier; they differ in understanding, ret
 
 | Config | Summary |
 |---|---|
-| **A**, classical baseline | rules extraction, category-gated TF-IDF matching with a documented positive-score credit floor, logistic-regression ranker, template explanation; rejects incomplete requests |
+| **A**, classical baseline | rules extraction, category-gated TF-IDF matching with a documented positive-score credit floor, weighted ranking, template explanation; rejects incomplete requests |
 | **B**, modern language stack | LLM extraction (Qwen3 8B, local via Ollama), Sentence-BERT matching, weighted ranking, template explanation |
 | **C**, hybrid | B + KG evidence, clarification questions, source and freshness labels, evidence-grounded explanation |
 
 `configs/config_c_nokg.yaml` (**C-noKG**) is the ablation without the KG. See [`evaluations/`](evaluations) for how
 the configurations are compared.
 
-## Status (Nov 26)
+## Status (Dec 8)
 
 - **A, B and C run end-to-end** on the final frozen real-data snapshot v1.
 - **The 150-item benchmark is frozen:** 50 dev / 100 test.
-- **Preliminary dev-set results** are in [`evaluations/preliminary/`](evaluations/preliminary).
+- **Held-out evaluation is complete:** all four configurations ran on the frozen 100-item TEST split with no failed
+  configurations, errors or LLM fallbacks. The saved reports and analysis are in
+  [`evaluations/final/`](evaluations/final).
 - The independent planning oracle, route-distributed candidate retrieval and required accessible-restroom handling
   are implemented.
-- **In progress:** final evaluation and reporting. Config A's `0.52` TF-IDF credit floor was derived
-  from positive Config B/C recommended-plan scores and compared on frozen DEV; ADR approval is
-  pending, and held-out TEST remains untouched until the final run.
+- **Headline TEST result:** B/C improved exact request match from 0.380 to 0.720 and oracle-feasible planning
+  from 0.386 to 0.571 relative to A. B, C and C-noKG produced identical understanding and planning outcomes;
+  Config C additionally provided complete KG source coverage for its displayed evidence.
+- **Ranking relevance subset:** B/C achieved nDCG@3 0.956 versus A's 0.699 on the 17 scoreable items. The
+  subset is small and its confidence intervals are wide; see [`evaluations/final/ndcg.md`](evaluations/final/ndcg.md).
+- Config A uses weighted ranking in the frozen evaluation. Logistic-regression training remains optional
+  post-evaluation work tracked in issue #79; it was not part of the reported A/B/C comparison.
 
-Open specs are marked `xfail` in the tests (`make todo`).
+There are currently no expected-failure (`xfail`) tests. Open follow-up work is tracked in GitHub issues rather
+than encoded as expected test failures.
 
 ## Repository layout
 

@@ -4,7 +4,7 @@
 requests/raw/<author>.jsonl   # each member writes 30 items here (one JSON object per line)
 requests/dev/                 # produced by evaluation.splits (50 items) + fixture_smoke.jsonl
 requests/test/                # produced by evaluation.splits (100 items) -- FROZEN, never hand-edit
-labels/relevance/             # graded relevance labels for nDCG@3 (30 test items, 2 annotators)
+labels/relevance/             # graded relevance labels for the nDCG@3 TEST subset
 labels/double/<annotator>.jsonl  # blind double annotation, 40 items over 4 annotators (labels/double/README.md)
 FROZEN.json                   # hash + date of the test split, written at freeze time
 ```
@@ -21,3 +21,12 @@ FROZEN.json                   # hash + date of the test split, written at freeze
 - Double annotation (`python -m evaluation.splits assign-double`): annotators in
   `configs/benchmark.yaml` `dev_only_annotators` (Deepti, the parser owner) only get dev items.
 - Real items must use vehicles from `data/curated/vehicles.csv` and real places.
+
+## Final relevance subset
+
+The nDCG@3 study targeted 30 TEST requests, but only 21 met the frozen selection and plan-availability
+criteria. Seventy pooled plans were graded by two raters. Four selected requests had ideal DCG 0 because
+every pooled plan was graded 0, so the reported nDCG@3 denominator is 17 requests. The two relevance files
+agree on all 70 plans, but they are described as two labels rather than a blind double annotation because the
+second rater submitted after the first file was already visible on `main`. See
+[`evaluations/final/ndcg.md`](../evaluations/final/ndcg.md) for selection, scoring and limitations.

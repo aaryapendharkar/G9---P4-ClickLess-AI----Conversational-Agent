@@ -68,7 +68,7 @@ subclass/subproperty axioms, and the stored graph holds no `prov:` triples (ADR 
 5. All randomness seeded; LLM temperature 0; prompts versioned; data frozen by hash; embedding
    models pinned by commit.
 
-## Implementation status (Dec 2)
+## Implementation status (Dec 8)
 
 | Component | Status |
 |---|---|
@@ -87,12 +87,21 @@ subclass/subproperty axioms, and the stored graph holds no `prov:` triples (ADR 
 | logreg ranker | standardized training, validation, save/load, probability ranking, and missing-model fallback implemented. Config A applies its documented positive-score amenity-credit floor before ranking; zero matches remain zero (ADR 0020). Final model awaits labeled DEV plans |
 | template explainer, trade-off presenter | template explanation v0; natural, contract-grounded comparisons and KG-backed claims implemented |
 | Maps URL + approval gate | segmentation done (3 waypoints per URL, ADR 0010) |
-| harness | implemented: frozen split execution, independent planning oracle, request-understanding, grounding, ontology and trade-off metrics; final reports are still in progress |
+| harness | implemented: frozen split execution, independent planning oracle, request-understanding, grounding, ontology and trade-off metrics; the final 100-item TEST report and supplementary analyses are in `evaluations/final/` |
 | minimum-cost relaxation | integrated: penalty-ordered requests reuse the normal retrieve, filter, plan, verify, rank, and select path; changes require driver consent |
 | curated vehicle loader | done: 15 vehicles, strict validation, per-field provenance, and optional sourced AC acceptance fields (ADR 0009, ADR 0022) |
 | AFDC stations, OSM amenities, benchmark geocodes, snapshot build + manifest | done (ADR 0010, 0011); real snapshot built locally with `make snapshot-build` |
 | KG build + enrichment (C) | ontology v0.4: final namespace and PROV-O alignment (ADR 0019). Runtime rdflib graphs contain only the current route's corridor candidates and amenities; full graphs remain available for offline competency queries. The pipeline copies facts for displayed normal or relaxed alternatives into `PlanResult.evidence` (ADR 0015, issue #115) |
-| LLM parser, grounded explainer, evaluation splits/reporting | implemented; final Config A/B/C runs and report synthesis are still in progress |
+| LLM parser, grounded explainer, evaluation splits/reporting | implemented; frozen TEST evaluation completed for A, B, C and C-noKG with no failed configurations, errors or LLM fallbacks |
+
+The frozen TEST run used weighted ranking for Config A, as shown in the configuration table above. The
+logistic-regression implementation was not trained or evaluated; that optional post-evaluation ablation remains
+tracked in issue #79. Changes merged after the frozen evaluation are code improvements, not evaluated features,
+unless a report explicitly identifies a separate DEV or supplementary analysis.
+
+Governance note: ADRs 0017, 0019, 0020 and 0021 still have `proposed` status. The corresponding behavior is
+implemented, but those records should not be described as formally accepted until their approval sections and
+status lines are updated through the normal ADR process.
 
 Planner label/frontier primitives live in `planning/label_search.py`. Planning
 tests are grouped by energy and charging, filtering, search, and verification
