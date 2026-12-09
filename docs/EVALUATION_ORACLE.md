@@ -138,7 +138,7 @@ whichever implementation is wrong, and add the case as a hand-built test.
 ## Gaps in the documentation and the decision taken
 | # | Gap | Decision taken | Enforced in |
 |---|---|---|---|
-| 1 | ADR 0012 says an unsupported stated connector "is ignored" and that `[]` means no override. Read literally, an override with no overlap widens back to everything. The benchmark items ian-013, hriday-014, deepti-026 and hriday-025 expect infeasible. | **No overlap ⇒ infeasible** (`connector_no_overlap`). The unsupported part of a partly overlapping override is ignored. ADR 0012 is still *proposed*: fix the wording before approval. | `override_has_no_overlap`, `allowed_connectors` |
+| 1 | ADR 0012 says an unsupported stated connector "is ignored" and that `[]` means no override. Read literally, an override with no overlap widens back to everything. The benchmark items ian-013, hriday-014, deepti-026 and hriday-025 expect infeasible. | **No overlap ⇒ infeasible** (`connector_no_overlap`). The unsupported part of a partly overlapping override is ignored. ADR 0012 was accepted with this narrowing behavior. | `override_has_no_overlap`, `allowed_connectors` |
 | 2 | `max_detour_min` per stop or for the whole trip | Parameter `detour_scope`, default `"stop"`; `"total"` is supported everywhere, including `is_feasible` | `OracleConfig.detour_scope` |
 | 3 | Detour formula (energy.yaml gives only parameters). One-way vs round trip. TRADEOFFS' "3 min" example fits both (2.5 vs 3.1). | Round trip: `fixed_min + 2 × access_km / speed` | `detour_minutes` |
 | 4 | Whether detour driving uses energy | Yes: `road_factor × offroute_km` each way is added to the adjacent legs | `_Problem.drop`, `check_itinerary` |

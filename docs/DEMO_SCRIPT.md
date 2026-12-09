@@ -1,5 +1,10 @@
 # Presentation demo script
 
+> **Historical presentation runbook.** This script records the six scenarios and machine preparation used for
+> the course presentation. It remains useful for a reproducible manual demonstration, but its Nov 21 timings and
+> example choices are historical rather than claims about the final held-out evaluation. Current evaluation results
+> are indexed in `evaluations/final/README.md`.
+
 Six scenarios, all on the snapshot with Config C (Qwen3 8B parser + KG evidence + source labels).
 Every scenario below uses places that are in the snapshot gazetteer and routes that are in the route
 cache. The demo-blocking fixes listed below were merged by Nov 23. Run all six scenarios once from

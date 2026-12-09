@@ -1,5 +1,10 @@
 # Team plan: who owns what, how we learn from each other, how we avoid conflicts
 
+> **Historical execution plan.** This file preserves the semester's ownership model, learning swaps and
+> original recovery schedule. Milestone dates and day-one instructions below are not the current project status.
+> For the completed frozen evaluation and current implementation, see `README.md`, `docs/ARCHITECTURE.md` and
+> `evaluations/final/README.md`.
+
 ## 1. Ownership (unchanged from proposal §VII, mapped to folders)
 
 Each person **owns** folders. Owners merge into their folders; nobody else edits them except
